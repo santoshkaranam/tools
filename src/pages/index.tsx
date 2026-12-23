@@ -1,6 +1,5 @@
 import { Meta } from '@/layouts/Meta';
 import { Main } from '@/templates/Main';
-import React from 'react';
 import { navigation } from '@/utils/Helpers';
 import Link from 'next/link';
 import Image from 'next/image';
