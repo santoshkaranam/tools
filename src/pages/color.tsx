@@ -1,13 +1,12 @@
 import {
   ArrowPathIcon,
-  CheckIcon,
   EyeDropperIcon,
   MagnifyingGlassIcon,
 } from '@heroicons/react/24/outline';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { copyText, CopyButton } from '@/components/CopyButton';
+import { useToast } from '@/components/Toast';
 import { ToolPage } from '@/components/ToolPage';
 import { Badge, ErrorNote, Segmented } from '@/components/ui';
 import type { ColorFormat, Harmony, RGB, Swatch } from '@/lib/color';
@@ -44,41 +43,6 @@ const RATING_TONE = {
   'AA Large': 'yellow',
   Fail: 'danger',
 } as const;
-
-/**
- * Small "Copied #ff2ec4" toast, announced to screen readers. Rendered in a
- * portal: the tool card uses backdrop-blur, which would otherwise make
- * position: fixed relative to the card instead of the viewport.
- */
-function useToast() {
-  const [msg, setMsg] = useState('');
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const show = useCallback((text: string) => {
-    setMsg(text);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setMsg(''), 1600);
-  }, []);
-  const toastEl = (
-    <div
-      aria-live="polite"
-      className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4"
-    >
-      {msg && (
-        <p
-          data-testid="color-toast"
-          className="flex animate-fade-up items-center gap-2 rounded-full border border-neon-lime/50 bg-surface px-4 py-2 font-mono text-sm text-fg shadow-glow-lime"
-        >
-          <CheckIcon className="size-4 text-neon-lime" aria-hidden="true" />
-          {msg}
-        </p>
-      )}
-    </div>
-  );
-  const node = mounted ? createPortal(toastEl, document.body) : null;
-  return { show, node };
-}
 
 /** One clickable color. Click selects, double-click copies. */
 function SwatchButton({

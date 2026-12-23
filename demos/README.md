@@ -18,6 +18,7 @@ only place to update them.
 | Degrees ⇄ meters (latitude-aware) | `/deg2m` | ![Degrees to meters](07-deg2m.gif) |
 | Character & word counter | `/count` | ![Counter](11-count.gif) |
 | Color picker & palettes | `/color` | ![Color picker](12-color.gif) |
+| UUID / GUID generator | `/uuid` | ![UUID generator](13-uuid.gif) |
 | Cookie consent, dark/light theme, Privacy & Terms | `/privacy`, `/terms` | ![Theme and cookies](08-theme-and-cookies.gif) |
 | Mobile layout and menu | — | ![Mobile](09-mobile.gif) |
 | Old long URLs redirect to short paths, 404 page | `/urldecode` → `/url` … | ![Short paths](10-short-paths.gif) |

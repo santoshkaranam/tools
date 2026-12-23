@@ -15,7 +15,8 @@ export type ToolId =
   | 'epoch'
   | 'deg2m'
   | 'count'
-  | 'color';
+  | 'color'
+  | 'uuid';
 
 export type Tool = {
   id: ToolId;
@@ -137,6 +138,18 @@ export const TOOLS: Tool[] = [
     accent: 'pink',
     glyph: '#',
     demo: '12-color.gif',
+  },
+  {
+    id: 'uuid',
+    path: '/uuid',
+    name: 'UUID / GUID Generator',
+    short: 'UUID',
+    tagline: 'v4, v7, v1, v5 — bulk, any format',
+    description:
+      'Generate random or time-ordered UUIDs/GUIDs in bulk, format them for your code, and inspect any UUID’s version and timestamp.',
+    accent: 'violet',
+    glyph: 'ID',
+    demo: '13-uuid.gif',
   },
 ];
 

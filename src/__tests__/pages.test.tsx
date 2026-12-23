@@ -5,6 +5,7 @@ import CountPage from '@/pages/count';
 import Index from '@/pages/index';
 import JwtPage from '@/pages/jwt';
 import UrlPage from '@/pages/url';
+import UuidPage from '@/pages/uuid';
 
 jest.mock('next/router', () => ({
   useRouter: () => ({
@@ -24,7 +25,7 @@ jest.mock('next/head', () => ({
 describe('landing page', () => {
   it('lists every tool with its short path', () => {
     render(<Index />);
-    ['/url', '/base64', '/jwt', '/json', '/epoch', '/deg2m', '/count', '/color'].forEach((p) => {
+    ['/url', '/base64', '/jwt', '/json', '/epoch', '/deg2m', '/count', '/color', '/uuid'].forEach((p) => {
       expect(screen.getAllByText(p).length).toBeGreaterThan(0);
     });
   });
@@ -82,7 +83,20 @@ describe('Color tool', () => {
     expect(screen.getByTestId('value-rgb')).toHaveTextContent('rgb(59, 130, 246)');
     fireEvent.doubleClick(screen.getByRole('button', { name: 'blue-700 #1d4ed8' }));
     expect(writeText).toHaveBeenCalledWith('#1d4ed8');
-    expect(await screen.findByTestId('color-toast')).toHaveTextContent('Copied #1d4ed8');
+    expect(await screen.findByTestId('toast')).toHaveTextContent('Copied #1d4ed8');
+  });
+});
+
+describe('UUID tool', () => {
+  it('generates v4 UUIDs and inspects them', async () => {
+    render(<UuidPage />);
+    const items = await screen.findAllByTestId('uuid');
+    expect(items).toHaveLength(5);
+    items.forEach((el) =>
+      expect(el).toHaveTextContent(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
+    );
+    fireEvent.click(screen.getByText('Use first generated'));
+    expect(await screen.findByTestId('uuid-info')).toHaveTextContent('Version 4');
   });
 });
 
