@@ -19,6 +19,14 @@ export function detectTools(raw: string): ToolId[] {
     add('uuid');
   if (/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(text)) add('color');
   if (/^(rgb|hsl)a?\(/i.test(text)) add('color');
+  // Several image links → bulk image downloader
+  if (
+    (
+      text.match(/https?:\/\/\S+\.(jpe?g|png|gif|webp|avif|svg)(\?\S*)?/gi) ??
+      []
+    ).length >= 2
+  )
+    add('images');
   if (/^(Bearer\s+)?eyJ[\w-]*\.[\w-]+\.[\w-]*$/.test(text)) add('jwt');
   if (/^[[{]/.test(text)) add('json');
   if (/^-?\d{9,19}(\.\d+)?$/.test(text)) add('epoch');

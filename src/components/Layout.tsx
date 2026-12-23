@@ -1,19 +1,104 @@
-import { Bars3Icon, HeartIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import {
+  Bars3Icon,
+  ChevronDownIcon,
+  HeartIcon,
+  XMarkIcon,
+} from '@heroicons/react/24/outline';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import type { ReactNode } from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { AdsScript } from '@/components/Ads';
 import { CookieConsent } from '@/components/CookieConsent';
 import { Logo } from '@/components/Logo';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { resetConsent } from '@/lib/consent';
-import { TOOLS } from '@/lib/tools';
+import { ACCENT, TOOLS } from '@/lib/tools';
 import { AppConfig } from '@/utils/AppConfig';
 
 const isActive = (pathname: string, href: string) =>
   pathname.replace(/\/$/, '') === href;
+
+/** Desktop "Tools" dropdown for widths where the inline list doesn't fit. */
+function ToolsMenu({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDown = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  const current = TOOLS.find((t) => isActive(pathname, t.path));
+
+  return (
+    <div ref={ref} className="relative ml-4 hidden lg:block xl:hidden">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="tools-menu"
+        onClick={() => setOpen((o) => !o)}
+        className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition hover:bg-raised ${
+          current ? 'text-neon-cyan' : 'text-muted hover:text-fg'
+        }`}
+        data-testid="tools-menu-button"
+      >
+        {current ? current.short : 'Tools'}
+        <ChevronDownIcon
+          className={`size-4 transition ${open ? 'rotate-180' : ''}`}
+          aria-hidden="true"
+        />
+      </button>
+      {open && (
+        <div
+          id="tools-menu"
+          className="absolute left-0 top-full mt-2 w-[34rem] animate-fade-up rounded-2xl border border-line bg-surface p-2 shadow-2xl"
+        >
+          <ul className="grid grid-cols-2 gap-1">
+            {TOOLS.map((t) => (
+              <li key={t.id}>
+                <Link
+                  href={t.path}
+                  aria-current={isActive(pathname, t.path) ? 'page' : undefined}
+                  className="flex items-center gap-3 rounded-xl p-2 hover:bg-raised"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`inline-flex size-9 shrink-0 items-center justify-center rounded-lg border bg-raised font-mono text-xs font-bold ${
+                      ACCENT[t.accent].border
+                    } ${ACCENT[t.accent].text}`}
+                  >
+                    {t.glyph}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-semibold text-fg">
+                      {t.name}
+                    </span>
+                    <span className="block truncate text-xs text-muted">
+                      {t.tagline}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function Header() {
   const { pathname, events } = useRouter();
@@ -45,7 +130,7 @@ function Header() {
           </span>
         </Link>
 
-        <ul className="ml-6 hidden items-center gap-1 lg:flex">
+        <ul className="ml-6 hidden items-center gap-1 xl:flex">
           {TOOLS.map((t) => {
             const active = isActive(pathname, t.path);
             return (
@@ -65,6 +150,8 @@ function Header() {
             );
           })}
         </ul>
+
+        <ToolsMenu pathname={pathname} />
 
         <div className="ml-auto flex items-center gap-2">
           <a

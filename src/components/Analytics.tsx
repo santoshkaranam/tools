@@ -104,6 +104,8 @@ function useInteractionTracking(active: boolean) {
 
     const onChange = (e: Event) => {
       const el = e.target as HTMLInputElement | HTMLSelectElement;
+      // Areas holding user data (e.g. CSV column names) opt out.
+      if (el.closest('[data-track="off"]')) return;
       const page = pageName();
       if (el instanceof HTMLSelectElement) {
         track('select-change', {

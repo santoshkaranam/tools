@@ -16,7 +16,8 @@ export type ToolId =
   | 'deg2m'
   | 'count'
   | 'color'
-  | 'uuid';
+  | 'uuid'
+  | 'images';
 
 export type Tool = {
   id: ToolId;
@@ -150,6 +151,18 @@ export const TOOLS: Tool[] = [
     accent: 'violet',
     glyph: 'ID',
     demo: '13-uuid.gif',
+  },
+  {
+    id: 'images',
+    path: '/images',
+    name: 'Bulk Image Downloader',
+    short: 'Images',
+    tagline: 'From a URL list or CSV, in batches',
+    description:
+      'Download many images at once from a list of links or a CSV file — in configurable batches, as files or ZIP.',
+    accent: 'lime',
+    glyph: 'IMG',
+    demo: '14-images.gif',
   },
 ];
 

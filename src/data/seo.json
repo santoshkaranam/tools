@@ -462,6 +462,53 @@
     ],
     "intro": "This UUID generator and GUID generator works as a UUID v4 generator for random UUID values, and also creates time-ordered UUID v7, v1 and name-based v5 identifiers. Generate UUID online one at a time, or use it as a bulk UUID generator for up to 1000 IDs formatted for C#, SQL, JSON or JavaScript. The built-in UUID validator checks any UUID and shows its version and timestamp."
   },
+  "images": {
+    "title": "Bulk Image Downloader – From URL List or CSV",
+    "h1": "Bulk Image Downloader",
+    "description": "Download images in bulk from a list of image URLs or a CSV file, right in your browser. Batches of 10 (configurable), pause and resume, save as files or ZIP.",
+    "catchphrase": "Paste the links. Get the pictures.",
+    "intro": "This bulk image downloader saves pictures straight from the web to your computer — no install, no browser extension. Download images from URL list text you paste, or download images from CSV exports: the CSV image downloader finds the column of links automatically and starts in batches of 10 (or any batch size you set). As a batch image downloader and image URL downloader it lets you download multiple images at once and save images from links in product feeds, spreadsheets or CMS exports, as separate files or a ZIP.",
+    "keywords": [
+      "bulk image downloader",
+      "download images from url list",
+      "download images from csv",
+      "batch image downloader",
+      "image url downloader",
+      "download multiple images",
+      "csv image downloader",
+      "save images from links"
+    ],
+    "features": [
+      "Paste image URLs or upload a CSV / TSV file",
+      "Automatically detects the URL column (url, Urls, ImageUrl, image_url…) and starts",
+      "Configurable batch size and pause between batches; pause, resume, cancel, retry",
+      "Save as separate files, one ZIP per batch, or a single ZIP",
+      "File names from the URL or a CSV column, numbered and de-duplicated"
+    ],
+    "howTo": [
+      "Paste image URLs, or upload a CSV that has a column of image links.",
+      "Set the batch size (default 10) and choose files or ZIP.",
+      "Start — images download batch by batch; retry any that fail."
+    ],
+    "faqs": [
+      {
+        "q": "How do I download images from a CSV file?",
+        "a": "Upload the CSV. If a column name contains \"url\" (for example Url, ImageUrls or image_url) downloading starts automatically; otherwise pick the column from the dropdown and press Start."
+      },
+      {
+        "q": "Why are images downloaded in batches?",
+        "a": "Browsers limit how many downloads can run at once and may ask permission for multiple files. Downloading 10 at a time (configurable) keeps it reliable; choose ZIP to get a single file per batch or for everything."
+      },
+      {
+        "q": "Why does an image fail with a CORS error?",
+        "a": "A web page can only download an image if the image's server allows cross-site requests (CORS). If it doesn't, the browser blocks it — use the Open link to save that image manually."
+      },
+      {
+        "q": "Are my files or URLs uploaded anywhere?",
+        "a": "No. Your CSV is read in the browser, and images are fetched directly from their servers to your device — nothing passes through Decode Tools."
+      }
+    ]
+  },
   "privacy": {
     "path": "/privacy",
     "title": "Privacy Policy",

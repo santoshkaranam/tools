@@ -19,6 +19,7 @@ you paste is uploaded. Neon dark mode by default, with a light theme toggle.
 | Degrees ⇄ Meters | `/deg2m` | WGS84 latitude-aware, DMS input, coordinate precision table |
 | Color Picker & Palettes | `/color` | HEX/RGB/HSL/HSV/OKLCH, Tailwind/CSS/spectrum/web-safe palettes, shades, harmonies, WCAG contrast, double-click to copy |
 | UUID / GUID Generator | `/uuid` | v4, v7 (sortable), v1, v5 (RFC vectors), nil/max; bulk up to 1000; braces/uppercase/URN/quotes; inspector with embedded timestamps |
+| Bulk Image Downloader | `/images` | URL list or CSV (auto-detects any column containing "url"), configurable batches, pause/resume/cancel/retry, files or ZIP |
 | Character & Word Counter | `/count` | Emoji-aware characters, words, sentences, reading time, length limits, selection counts |
 
 The landing page has a "paste anything" box that detects the data type and
@@ -46,12 +47,24 @@ the Amplify URL).
 ## Project layout
 
 ```
-src/lib/          pure tool logic (url, base64, jwt, json, epoch, geo, text, color, uuid) + tests
+src/lib/          pure tool logic (url, base64, jwt, json, epoch, geo, text, color, uuid, csv, zip, images) + tests
 src/components/   Layout, ToolPage shell, CookieConsent, ThemeToggle, UI kit
 src/pages/        one file per route; legacy redirect pages; privacy & terms
-scripts/          build helpers: sitemap, demo copy, color data generator
+scripts/          seo-files (sitemap/robots/llms/manifest), demo copy, OG image + icon
+                  generator, color data, IndexNow, SEO audit
+src/data/seo.json titles, descriptions, keywords, FAQs for every page
 demos/            GIF recordings of every page
 ```
+
+## SEO & AI assistants
+
+- Per-page copy lives in `src/data/seo.json`; `yarn seo-audit` (after `yarn build`)
+  checks titles, descriptions, H1s, JSON-LD and keyword coverage, and lists the
+  phrases each page actually uses most.
+- `yarn build` writes `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`
+  and `site.webmanifest`; `yarn gen-images` regenerates Open Graph images and icons.
+- After deploying, `yarn indexnow` notifies Bing, Yandex and other IndexNow engines.
+- Tools accept `#input=<url-encoded text>` deep links (never sent to a server).
 
 ## Analytics
 
