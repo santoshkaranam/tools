@@ -7,6 +7,7 @@ import { Badge, ErrorNote, ValueRow } from '@/components/ui';
 import type { EpochUnit } from '@/lib/epoch';
 import { parseTime, relativeTime, toDatetimeLocal } from '@/lib/epoch';
 import { useHandoff } from '@/lib/useHandoff';
+import { useToolEvent } from '@/lib/useToolEvent';
 
 type UnitChoice = 'auto' | EpochUnit;
 
@@ -69,6 +70,17 @@ const EpochTool = () => {
         ? parseTime(input, unit === 'auto' ? undefined : unit)
         : undefined,
     [input, unit]
+  );
+
+  useToolEvent(
+    'epoch-convert',
+    parsed
+      ? {
+          ok: parsed.ok,
+          source: parsed.ok ? parsed.value.source : undefined,
+          unit,
+        }
+      : null
   );
 
   const rows = useMemo(() => {

@@ -32,6 +32,7 @@ import {
   wcagRating,
 } from '@/lib/color';
 import { useHandoff } from '@/lib/useHandoff';
+import { useToolEvent } from '@/lib/useToolEvent';
 
 type EyeDropperCtor = new () => { open: () => Promise<{ sRGBHex: string }> };
 
@@ -162,6 +163,9 @@ const ColorTool = () => {
     url.searchParams.set('c', hex.slice(1));
     window.history.replaceState(window.history.state, '', url);
   }, [hex]);
+
+  useToolEvent('color-select', { hex, palette: paletteId, copyFormat }, 1500);
+  useToolEvent('color-harmony', { kind: harmonyKind }, 1500);
 
   const shadeList = useMemo(() => shades(rgb), [rgb]);
   const harmonyList = useMemo(

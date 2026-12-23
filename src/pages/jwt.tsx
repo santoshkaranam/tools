@@ -14,6 +14,8 @@ import {
   TIME_CLAIMS,
 } from '@/lib/jwt';
 import { useHandoff } from '@/lib/useHandoff';
+import { useToolEvent } from '@/lib/useToolEvent';
+import { sizeBucket } from '@/lib/analytics';
 
 /** Builds a demo token that expires in one hour, so the sample looks real. */
 function sampleToken() {
@@ -92,6 +94,21 @@ const JwtTool = () => {
   );
   const status = decoded?.ok ? jwtStatus(decoded.value.payload) : undefined;
   const alg = decoded?.ok ? String(decoded.value.header.alg ?? '') : '';
+
+  useToolEvent(
+    'jwt-decode',
+    decoded
+      ? {
+          ok: decoded.ok,
+          alg: alg || undefined,
+          status: status?.kind,
+          claims: decoded.ok
+            ? Object.keys(decoded.value.payload).length
+            : undefined,
+          size: sizeBucket(token.length),
+        }
+      : null
+  );
 
   return (
     <div className="space-y-6">

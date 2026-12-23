@@ -1,8 +1,37 @@
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 
 import { LegalPage } from '@/components/LegalPage';
-import { resetConsent } from '@/lib/consent';
+import { analyticsOptedOut, setAnalyticsOptOut } from '@/lib/analytics';
+import { readConsent, resetConsent } from '@/lib/consent';
 import { AppConfig } from '@/utils/AppConfig';
+
+/** Opt-out switch for Umami analytics (stored in localStorage). */
+function AnalyticsSwitch() {
+  const [optedOut, setOptedOut] = useState<boolean | null>(null);
+  useEffect(() => setOptedOut(analyticsOptedOut()), []);
+  if (optedOut === null) return null;
+  return (
+    <p className="not-prose flex flex-wrap items-center gap-3 rounded-xl border border-line bg-raised/50 p-3">
+      <span className="text-fg">
+        Analytics is <strong>{optedOut ? 'off' : 'on'}</strong> for this
+        browser.
+      </span>
+      <button
+        type="button"
+        className="btn"
+        data-testid="analytics-optout"
+        onClick={() => {
+          const next = !optedOut;
+          setAnalyticsOptOut(next, readConsent() === 'essential');
+          setOptedOut(next);
+        }}
+      >
+        {optedOut ? 'Turn analytics on' : 'Opt out of analytics'}
+      </button>
+    </p>
+  );
+}
 
 const Privacy = () => (
   <LegalPage
@@ -18,6 +47,10 @@ const Privacy = () => (
         our servers, stored, or logged.
       </li>
       <li>We have no accounts, no sign-up and no database of users.</li>
+      <li>
+        Anonymous, cookieless usage analytics (Umami) help us improve the tools
+        — never including your input.
+      </li>
       <li>
         Advertising cookies are only set if you click <em>Accept all</em> in the
         cookie banner.
@@ -35,11 +68,48 @@ const Privacy = () => (
         Never leaves your browser.
       </li>
       <li>
+        <code>umami.disabled</code> / <code>dt-analytics-optout</code>
+        (localStorage) — set only if analytics is turned off.
+      </li>
+      <li>
         <code>dt-handoff</code> (sessionStorage) — briefly holds text you paste
         on the home page while the matching tool opens; deleted immediately
         after.
       </li>
     </ul>
+
+    <h2>Analytics (Umami)</h2>
+    <p>
+      We use{' '}
+      <a href="https://umami.is" target="_blank" rel="noopener noreferrer">
+        Umami
+      </a>
+      , a privacy-focused, cookieless analytics service, to understand which
+      pages and tools are used so we can improve them. It records:
+    </p>
+    <ul>
+      <li>
+        Page views, referrer, browser, operating system, device type, screen
+        size, language and country (derived from your IP address, which is not
+        stored).
+      </li>
+      <li>
+        Interactions: which buttons, links, tabs and toggles are clicked, scroll
+        depth, copy actions, and tool outcomes such as &quot;JSON valid /
+        invalid&quot; or &quot;UUID v7 × 10&quot;, with only rough size ranges.
+      </li>
+      <li>Page performance (Core Web Vitals) and JavaScript errors.</li>
+    </ul>
+    <p>
+      <strong>
+        It never records what you type or paste into the tools, or their
+        results.
+      </strong>{' '}
+      Umami sets no cookies and does not track you across websites. Analytics is
+      turned off if you choose <em>Essential only</em> in the cookie banner, or
+      with this switch:
+    </p>
+    <AnalyticsSwitch />
 
     <h2>Advertising (Google AdSense)</h2>
     <p>

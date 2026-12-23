@@ -6,6 +6,8 @@ import { ToolPage } from '@/components/ToolPage';
 import { Badge, CodeArea } from '@/components/ui';
 import { formatDuration, LIMITS, textStats, topWords } from '@/lib/textStats';
 import { useHandoff } from '@/lib/useHandoff';
+import { useToolEvent } from '@/lib/useToolEvent';
+import { sizeBucket } from '@/lib/analytics';
 
 const SAMPLE = `Decode Tools is a free toolbox for developers. Every tool runs in your browser, so nothing you paste is ever uploaded.
 
@@ -54,6 +56,18 @@ const CountTool = () => {
   const target = selected || text;
   const stats = useMemo(() => textStats(target), [target]);
   const top = useMemo(() => topWords(text), [text]);
+
+  useToolEvent(
+    'count-text',
+    text
+      ? {
+          words: sizeBucket(stats.words),
+          chars: sizeBucket(stats.characters),
+          selection: !!selected,
+        }
+      : null,
+    2000
+  );
 
   const onSelect = (e: React.SyntheticEvent<HTMLTextAreaElement>) => {
     const el = e.currentTarget;

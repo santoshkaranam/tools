@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { track } from '@/lib/analytics';
 import { setConsent, useConsent } from '@/lib/consent';
 
 /**
@@ -26,9 +27,10 @@ export function CookieConsent() {
           </h2>
           <p id="cookie-desc" className="mt-1 text-sm text-muted">
             Your data never leaves your browser — every tool runs locally. We
-            use a cookie to remember this choice and, if you accept, Google
-            AdSense cookies to show ads that keep the site free. By using this
-            site you agree to our{' '}
+            use a cookie to remember this choice, cookieless Umami analytics to
+            see which tools are used, and — if you accept — Google AdSense
+            cookies to show ads that keep the site free. By using this site you
+            agree to our{' '}
             <Link
               href="/terms"
               className="text-neon-cyan underline underline-offset-2"
@@ -49,14 +51,21 @@ export function CookieConsent() {
           <button
             type="button"
             className="btn-primary flex-1"
-            onClick={() => setConsent('accepted')}
+            onClick={() => {
+              track('consent', { choice: 'accepted' });
+              setConsent('accepted');
+            }}
           >
             Accept all
           </button>
           <button
             type="button"
             className="btn flex-1"
-            onClick={() => setConsent('essential')}
+            onClick={() => {
+              // Recorded before analytics switches off for this user.
+              track('consent', { choice: 'essential' });
+              setConsent('essential');
+            }}
           >
             Essential only
           </button>

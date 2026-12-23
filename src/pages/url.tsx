@@ -13,6 +13,8 @@ import {
 } from '@/components/ui';
 import { parseUrl, urlDecode, urlEncode } from '@/lib/url';
 import { useHandoff } from '@/lib/useHandoff';
+import { useToolEvent } from '@/lib/useToolEvent';
+import { sizeBucket } from '@/lib/analytics';
 
 type Mode = 'decode' | 'encode';
 
@@ -47,6 +49,20 @@ const UrlTool = () => {
   const parts = useMemo(
     () => parseUrl(input) ?? (mode === 'decode' ? parseUrl(output) : undefined),
     [mode, input, output]
+  );
+
+  useToolEvent(
+    `url-${mode}`,
+    input
+      ? {
+          ok: result.ok,
+          size: sizeBucket(input.length),
+          plusAsSpace: mode === 'decode' ? plusAsSpace : undefined,
+          wholeUrl: mode === 'encode' ? fullUrl : undefined,
+          isUrl: !!parts,
+          params: parts?.params.length,
+        }
+      : null
   );
 
   const swap = () => {

@@ -15,6 +15,7 @@ import { DemoSection } from '@/components/Demo';
 import { Layout } from '@/components/Layout';
 import { ToolBadge } from '@/components/ToolPage';
 import { Meta } from '@/layouts/Meta';
+import { sizeBucket, track } from '@/lib/analytics';
 import { detectTools, handoff } from '@/lib/detect';
 import type { ToolId } from '@/lib/tools';
 import { ACCENT, getTool, TOOLS } from '@/lib/tools';
@@ -97,6 +98,11 @@ function QuickLaunch() {
   const matches = useMemo(() => detectTools(text), [text]);
 
   const open = (id: ToolId) => {
+    track('quick-launch', {
+      detected: matches.join(','),
+      chosen: id,
+      size: sizeBucket(text.trim().length),
+    });
     handoff(id, text.trim());
     router.push(getTool(id).path);
   };

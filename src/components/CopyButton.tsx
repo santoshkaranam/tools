@@ -1,6 +1,8 @@
 import { CheckIcon, ClipboardDocumentIcon } from '@heroicons/react/24/outline';
 import { useEffect, useState } from 'react';
 
+import { pageName, sizeBucket, track } from '@/lib/analytics';
+
 type Props = {
   value: string;
   label?: string;
@@ -8,6 +10,7 @@ type Props = {
 };
 
 export async function copyText(text: string) {
+  track('copy', { page: pageName(), size: sizeBucket(text.length) });
   try {
     await navigator.clipboard.writeText(text);
     return true;
@@ -42,6 +45,7 @@ export function CopyButton({ value, label = 'Copy', className }: Props) {
         className ?? ''
       }`}
       disabled={!value}
+      aria-label={label ? undefined : 'Copy'}
       onClick={async () => setCopied(await copyText(value))}
       aria-live="polite"
     >

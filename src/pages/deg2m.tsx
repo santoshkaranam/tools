@@ -11,6 +11,7 @@ import {
   parseDegrees,
 } from '@/lib/geo';
 import { useHandoff } from '@/lib/useHandoff';
+import { useToolEvent } from '@/lib/useToolEvent';
 
 type Mode = 'deg2m' | 'm2deg';
 
@@ -74,6 +75,13 @@ const Deg2mTool = () => {
     mode === 'deg2m' ? parseDegrees(value) : Number(value.replace(/,/g, ''));
   const numOk =
     value.trim() !== '' && num !== undefined && Number.isFinite(num);
+
+  useToolEvent(
+    `deg2m-${mode}`,
+    value.trim()
+      ? { ok: numOk && latOk, latitudeBand: Math.round(latitude / 10) * 10 }
+      : null
+  );
 
   const perLat = metersPerDegreeLat(latitude);
   const perLon = metersPerDegreeLon(latitude);

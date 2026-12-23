@@ -12,7 +12,7 @@ export const CONSENT_COOKIE = 'dt-consent';
 const EVENT = 'dt-consent-change';
 const MAX_AGE = 60 * 60 * 24 * 365; // one year
 
-function read(): Consent {
+export function readConsent(): Consent {
   if (typeof document === 'undefined') return 'unset';
   const m = document.cookie.match(
     new RegExp(`(?:^|; )${CONSENT_COOKIE}=(accepted|essential)`)
@@ -42,5 +42,9 @@ function subscribe(cb: () => void) {
  * banner to people who already accepted (no flash, no hydration mismatch).
  */
 export function useConsent(): Consent | null {
-  return useSyncExternalStore<Consent | null>(subscribe, read, () => null);
+  return useSyncExternalStore<Consent | null>(
+    subscribe,
+    readConsent,
+    () => null
+  );
 }

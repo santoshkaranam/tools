@@ -35,7 +35,7 @@ function Header() {
         Skip to content
       </a>
       <nav
-        aria-label="Main"
+        aria-label="Main navigation"
         className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6"
       >
         <Link href="/" className="flex items-center gap-2.5 font-bold">

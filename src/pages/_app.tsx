@@ -4,6 +4,8 @@ import type { AppProps } from 'next/app';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import { useEffect } from 'react';
 
+import { Analytics } from '@/components/Analytics';
+
 // Self-hosted at build time by next/font: no requests to Google at runtime.
 const sans = Inter({
   subsets: ['latin'],
@@ -25,6 +27,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
   return (
     <div className={`${sans.variable} ${mono.variable} font-sans`}>
       <Component {...pageProps} />
+      <Analytics />
     </div>
   );
 };

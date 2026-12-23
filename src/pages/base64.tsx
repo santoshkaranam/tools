@@ -13,6 +13,8 @@ import {
 } from '@/components/ui';
 import { base64Decode, base64Encode } from '@/lib/base64';
 import { useHandoff } from '@/lib/useHandoff';
+import { useToolEvent } from '@/lib/useToolEvent';
+import { sizeBucket } from '@/lib/analytics';
 
 type Mode = 'encode' | 'decode';
 
@@ -52,6 +54,18 @@ const Base64Tool = () => {
   }, [input, mode, urlSafe]);
 
   const output = result.ok ? result.text : '';
+
+  useToolEvent(
+    `base64-${mode}`,
+    input
+      ? {
+          ok: result.ok,
+          size: sizeBucket(input.length),
+          urlSafe: mode === 'encode' ? urlSafe : undefined,
+          binary: result.ok ? result.binary : undefined,
+        }
+      : null
+  );
 
   const swap = () => {
     // Hex dumps of binary data cannot be re-encoded meaningfully.

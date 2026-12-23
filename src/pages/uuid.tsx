@@ -12,6 +12,7 @@ import { ToolPage } from '@/components/ToolPage';
 import { Badge, ErrorNote, Segmented, Toggle, ValueRow } from '@/components/ui';
 import { relativeTime } from '@/lib/epoch';
 import { useHandoff } from '@/lib/useHandoff';
+import { useToolEvent } from '@/lib/useToolEvent';
 import type { UuidFormat, UuidVersion } from '@/lib/uuid';
 import {
   DEFAULT_FORMAT,
@@ -91,6 +92,26 @@ const UuidTool = () => {
   const inspected = useMemo(
     () => (inspect.trim() ? inspectUuid(inspect) : undefined),
     [inspect]
+  );
+
+  useToolEvent('uuid-generate', {
+    version,
+    count: version === 'v5' ? uuids.length : count,
+    uppercase: format.uppercase,
+    hyphens: format.hyphens,
+    braces: format.braces,
+    urn: format.urn,
+    quotes: format.quotes,
+    separator,
+  });
+  useToolEvent(
+    'uuid-inspect',
+    inspected
+      ? {
+          ok: inspected.ok,
+          version: inspected.ok ? inspected.value.version : undefined,
+        }
+      : null
   );
 
   const setFmt = (patch: Partial<UuidFormat>) =>
@@ -312,6 +333,7 @@ const UuidTool = () => {
                 type="button"
                 onClick={() => copyOne(u)}
                 title="Click to copy"
+                data-track="UUID row (copy)"
                 className={`group flex w-full items-center gap-3 px-4 text-left transition hover:bg-neon-violet/10 ${
                   big ? 'py-3' : 'py-1.5'
                 }`}

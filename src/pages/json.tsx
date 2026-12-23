@@ -14,6 +14,8 @@ import {
 import type { Indent } from '@/lib/json';
 import { jsonStats, parseJson, sortDeep } from '@/lib/json';
 import { useHandoff } from '@/lib/useHandoff';
+import { useToolEvent } from '@/lib/useToolEvent';
+import { sizeBucket } from '@/lib/analytics';
 
 type Mode = 'pretty' | 'minify';
 
@@ -44,6 +46,21 @@ const JsonTool = () => {
   }, [parsed, mode, indent, sortKeys]);
 
   const stats = parsed?.ok ? jsonStats(parsed.value) : undefined;
+
+  useToolEvent(
+    'json-format',
+    parsed
+      ? {
+          ok: parsed.ok,
+          mode,
+          indent: String(indent),
+          sortKeys,
+          size: sizeBucket(input.length),
+          depth: stats?.depth,
+          errorAt: !parsed.ok && parsed.at ? 'located' : undefined,
+        }
+      : null
+  );
 
   const jumpToError = () => {
     if (!parsed || parsed.ok || !parsed.at || !inputRef.current) return;

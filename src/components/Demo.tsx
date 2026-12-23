@@ -2,6 +2,7 @@ import { PlayCircleIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { useEffect, useRef, useState } from 'react';
 
 import type { Tool } from '@/lib/tools';
+import { track } from '@/lib/analytics';
 import { ACCENT } from '@/lib/tools';
 
 type DemoInfo = Pick<Tool, 'name' | 'demo' | 'accent'>;
@@ -52,17 +53,19 @@ export function DemoSection({
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const show = () => {
+    const show = (via: string) => {
       setOpen(true);
+      track('demo-open', { demo: tool.demo, via });
       // Wait for the section to expand before scrolling.
       requestAnimationFrame(() =>
         ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       );
     };
-    if (window.location.hash === `#${DEMO_ID}`) show();
-    window.addEventListener(OPEN_EVENT, show);
-    return () => window.removeEventListener(OPEN_EVENT, show);
-  }, []);
+    if (window.location.hash === `#${DEMO_ID}`) show('link');
+    const onOpen = () => show('button');
+    window.addEventListener(OPEN_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_EVENT, onOpen);
+  }, [tool.demo]);
 
   const a = ACCENT[tool.accent];
 
@@ -104,7 +107,10 @@ export function DemoSection({
       ) : (
         <button
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={() => {
+            setOpen(true);
+            track('demo-open', { demo: tool.demo, via: 'section' });
+          }}
           className={`card flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition ${a.ring}`}
           aria-expanded="false"
         >

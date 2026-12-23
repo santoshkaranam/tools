@@ -53,6 +53,23 @@ scripts/          build helpers: sitemap, demo copy, color data generator
 demos/            GIF recordings of every page
 ```
 
+## Analytics
+
+[Umami](https://umami.is) (cookieless) is loaded from `src/components/Analytics.tsx`
+and only sends data from the production host. Besides page views it records:
+
+| Event | When | Data (never user input) |
+| --- | --- | --- |
+| `button-click`, `option-select` | any button / tab | label, page, region |
+| `link-click`, `outbound-link` | any link | label, target path or host, page |
+| `toggle`, `select-change`, `control-change` | switches, dropdowns, pickers | label, value/state |
+| `<tool>-<action>` e.g. `jwt-decode`, `json-format`, `uuid-generate` | after typing pauses | ok/error, mode, size bucket, options |
+| `copy`, `double-click-copy` | copy actions | page, size bucket |
+| `quick-launch`, `demo-open`, `consent`, `page-not-found`, `scroll-depth` | as named | detected tool, via, choice, path, % |
+
+Umami's built-in JS error capture and Core Web Vitals are enabled. Analytics is
+off for "Essential only" and can be disabled on `/privacy`.
+
 ## Privacy & cookies
 
 All processing is client-side. A consent banner links to the
