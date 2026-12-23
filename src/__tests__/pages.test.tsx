@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 
+import CountPage from '@/pages/count';
 import Index from '@/pages/index';
 import JwtPage from '@/pages/jwt';
 import UrlPage from '@/pages/url';
@@ -22,7 +23,7 @@ jest.mock('next/head', () => ({
 describe('landing page', () => {
   it('lists every tool with its short path', () => {
     render(<Index />);
-    ['/url', '/base64', '/jwt', '/json', '/epoch', '/deg2m'].forEach((p) => {
+    ['/url', '/base64', '/jwt', '/json', '/epoch', '/deg2m', '/count'].forEach((p) => {
       expect(screen.getAllByText(p).length).toBeGreaterThan(0);
     });
   });
@@ -40,6 +41,31 @@ describe('landing page', () => {
       target: { value: '{"a":1}' },
     });
     expect(screen.getByText('Looks like:')).toBeInTheDocument();
+  });
+});
+
+describe('creator section', () => {
+  it('shows the profile photo and links', () => {
+    render(<Index />);
+    expect(screen.getByAltText(/Santosh Karanam/)).toHaveAttribute(
+      'src',
+      expect.stringContaining('profile.jpg')
+    );
+    const profiles = screen.getByRole('list', { name: 'Profiles' });
+    expect(profiles).toHaveTextContent('GitHub');
+    expect(profiles).toHaveTextContent('LinkedIn');
+    expect(profiles).toHaveTextContent('C# Corner');
+  });
+});
+
+describe('Counter tool', () => {
+  it('shows characters and words as you type', () => {
+    render(<CountPage />);
+    fireEvent.change(screen.getByLabelText('Your text'), {
+      target: { value: 'Hello neon world' },
+    });
+    expect(screen.getByTestId('count-chars')).toHaveTextContent('16');
+    expect(screen.getByTestId('count-words')).toHaveTextContent('3');
   });
 });
 

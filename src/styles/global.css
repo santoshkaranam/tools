@@ -16,6 +16,7 @@
   --neon-violet: 109 40 217;
   --neon-yellow: 161 98 7;
   --neon-orange: 194 65 12;
+  --neon-blue: 37 99 235;
   --danger: 220 38 38;
   --glow: 0.25;
   color-scheme: light;
@@ -35,6 +36,7 @@
   --neon-violet: 176 102 255;
   --neon-yellow: 250 255 0;
   --neon-orange: 255 140 40;
+  --neon-blue: 77 140 255;
   --danger: 255 85 110;
   --glow: 0.65;
   color-scheme: dark;

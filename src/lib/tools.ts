@@ -1,13 +1,27 @@
-export type Accent = 'cyan' | 'pink' | 'lime' | 'violet' | 'yellow' | 'orange';
+export type Accent =
+  | 'cyan'
+  | 'pink'
+  | 'lime'
+  | 'violet'
+  | 'yellow'
+  | 'orange'
+  | 'blue';
 
-export type ToolId = 'url' | 'base64' | 'jwt' | 'json' | 'epoch' | 'deg2m';
+export type ToolId =
+  | 'url'
+  | 'base64'
+  | 'jwt'
+  | 'json'
+  | 'epoch'
+  | 'deg2m'
+  | 'count';
 
 export type Tool = {
   id: ToolId;
   /** Short route, e.g. /jwt */
   path: `/${string}`;
   /** Old long route kept as a redirect so existing links keep working. */
-  legacyPath: `/${string}`;
+  legacyPath?: `/${string}`;
   name: string;
   /** Compact label for navigation. */
   short: string;
@@ -16,6 +30,8 @@ export type Tool = {
   accent: Accent;
   /** Short label shown in the icon badge. */
   glyph: string;
+  /** GIF recording in demos/ (served from /demos/). */
+  demo: string;
 };
 
 export const TOOLS: Tool[] = [
@@ -30,6 +46,7 @@ export const TOOLS: Tool[] = [
       'Decode messy percent-encoded links and see every query parameter, or encode text safely for URLs.',
     accent: 'cyan',
     glyph: '%',
+    demo: '02-url.gif',
   },
   {
     id: 'base64',
@@ -42,6 +59,7 @@ export const TOOLS: Tool[] = [
       'Convert text to and from Base64 with full UTF-8 support, URL-safe mode and binary detection.',
     accent: 'violet',
     glyph: '64',
+    demo: '03-base64.gif',
   },
   {
     id: 'jwt',
@@ -54,6 +72,7 @@ export const TOOLS: Tool[] = [
       'Inspect JSON Web Tokens: colour-coded parts, decoded header and payload, and human-readable expiry.',
     accent: 'pink',
     glyph: 'JWT',
+    demo: '04-jwt.gif',
   },
   {
     id: 'json',
@@ -66,6 +85,7 @@ export const TOOLS: Tool[] = [
       'Pretty-print or minify JSON with exact error locations, configurable indentation and key sorting.',
     accent: 'lime',
     glyph: '{ }',
+    demo: '05-json.gif',
   },
   {
     id: 'epoch',
@@ -78,6 +98,7 @@ export const TOOLS: Tool[] = [
       'Turn Unix timestamps (s, ms, µs, ns) into dates and dates into timestamps — in UTC and your local time.',
     accent: 'yellow',
     glyph: '⏱',
+    demo: '06-epoch.gif',
   },
   {
     id: 'deg2m',
@@ -90,6 +111,19 @@ export const TOOLS: Tool[] = [
       'Convert coordinate degrees to ground distance and back, with correct longitude scaling for any latitude.',
     accent: 'orange',
     glyph: '°m',
+    demo: '07-deg2m.gif',
+  },
+  {
+    id: 'count',
+    path: '/count',
+    name: 'Character & Word Counter',
+    short: 'Count',
+    tagline: 'Characters, words, sentences, reading time',
+    description:
+      'Count characters (with and without spaces), words, sentences and lines, and check text against common length limits.',
+    accent: 'blue',
+    glyph: 'Aa',
+    demo: '11-count.gif',
   },
 ];
 
@@ -141,6 +175,13 @@ export const ACCENT: Record<
     border: 'border-neon-yellow',
     glow: 'shadow-glow-yellow',
     ring: 'hover:border-neon-yellow/70',
+  },
+  blue: {
+    text: 'text-neon-blue',
+    bg: 'bg-neon-blue',
+    border: 'border-neon-blue',
+    glow: 'shadow-glow-blue',
+    ring: 'hover:border-neon-blue/70',
   },
   orange: {
     text: 'text-neon-orange',

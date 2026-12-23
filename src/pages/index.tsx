@@ -3,12 +3,15 @@ import {
   BoltIcon,
   CodeBracketIcon,
   LockClosedIcon,
+  PlayCircleIcon,
   SparklesIcon,
 } from '@heroicons/react/24/outline';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useMemo, useState } from 'react';
 
+import { DemoSection } from '@/components/Demo';
 import { Layout } from '@/components/Layout';
 import { ToolBadge } from '@/components/ToolPage';
 import { Meta } from '@/layouts/Meta';
@@ -44,6 +47,49 @@ const FEATURES = [
   },
 ];
 
+const PROFILES = [
+  {
+    label: 'GitHub',
+    href: AppConfig.githubProfile,
+    hover: 'hover:border-fg hover:text-fg',
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        className="size-4"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'LinkedIn',
+    href: AppConfig.linkedin,
+    hover: 'hover:border-neon-cyan hover:text-neon-cyan',
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        className="size-4"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.84-2.05 3.78-2.05C21.6 8.65 22 11.3 22 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4V9Z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'C# Corner',
+    href: AppConfig.csharpCorner,
+    hover: 'hover:border-neon-violet hover:text-neon-violet',
+    icon: (
+      <span aria-hidden="true" className="font-mono text-xs font-bold">
+        C#
+      </span>
+    ),
+  },
+];
+
 /** Paste-anything box: detects the data type and opens the right tool. */
 function QuickLaunch() {
   const router = useRouter();
@@ -71,7 +117,7 @@ function QuickLaunch() {
           id="quick"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Paste a JWT, JSON, timestamp, %-encoded URL, Base64…"
+          placeholder="Paste a JWT, JSON, timestamp, URL, Base64 or any text…"
           autoComplete="off"
           spellCheck={false}
           className="min-w-0 flex-1 rounded-xl bg-transparent p-3 font-mono text-sm text-fg placeholder:text-muted/70 focus:outline-none"
@@ -129,11 +175,20 @@ const Index = () => (
         <span className="neon-text">Instantly. Privately.</span>
       </h1>
       <p className="mx-auto mt-5 max-w-2xl text-lg text-muted">
-        A neon-fast toolbox for developers — URL, Base64, JWT, JSON, Unix time
-        and geo conversions that run entirely in your browser.
+        A neon-fast toolbox for developers — URL, Base64, JWT, JSON, Unix time,
+        geo conversions and word counts that run entirely in your browser.
       </p>
       <QuickLaunch />
     </section>
+
+    <DemoSection
+      tool={{
+        name: 'Decode Tools tour',
+        demo: '01-landing.gif',
+        accent: 'violet',
+      }}
+      title="Take the 30-second tour"
+    />
 
     {/* Tools */}
     <section
@@ -154,34 +209,51 @@ const Index = () => (
         {TOOLS.map((t) => {
           const a = ACCENT[t.accent];
           return (
-            <li key={t.id}>
-              <Link
-                href={t.path}
-                className={`card group flex h-full flex-col p-5 transition hover:-translate-y-0.5 ${a.ring}`}
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <ToolBadge id={t.id} />
-                  <span
-                    className={`rounded-md border border-line px-2 py-0.5 font-mono text-xs ${a.text}`}
-                  >
-                    {t.path}
-                  </span>
-                </div>
-                <h3 className="mt-4 text-lg font-semibold">{t.name}</h3>
-                <p className={`mt-0.5 text-sm font-medium ${a.text}`}>
-                  {t.tagline}
-                </p>
-                <p className="mt-2 flex-1 text-sm text-muted">
-                  {t.description}
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-fg">
+            <li
+              key={t.id}
+              className={`card group relative flex h-full flex-col p-5 transition hover:-translate-y-0.5 ${a.ring}`}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <ToolBadge id={t.id} />
+                <span
+                  className={`rounded-md border border-line px-2 py-0.5 font-mono text-xs ${a.text}`}
+                >
+                  {t.path}
+                </span>
+              </div>
+              <h3 className="mt-4 text-lg font-semibold">
+                {/* Stretched link: the whole card opens the tool. */}
+                <Link
+                  href={t.path}
+                  className="after:absolute after:inset-0 after:rounded-2xl"
+                >
+                  {t.name}
+                </Link>
+              </h3>
+              <p className={`mt-0.5 text-sm font-medium ${a.text}`}>
+                {t.tagline}
+              </p>
+              <p className="mt-2 flex-1 text-sm text-muted">{t.description}</p>
+              <div className="mt-4 flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-1 text-sm font-semibold text-fg">
                   Open tool
                   <ArrowRightIcon
                     className="size-4 transition group-hover:translate-x-1"
                     aria-hidden="true"
                   />
                 </span>
-              </Link>
+                <Link
+                  href={`${t.path}/#demo`}
+                  className={`relative z-10 inline-flex items-center gap-1 rounded-lg border border-line px-2.5 py-1 text-xs font-semibold text-muted transition hover:text-fg ${a.ring}`}
+                  aria-label={`Watch the ${t.name} demo`}
+                >
+                  <PlayCircleIcon
+                    className={`size-4 ${a.text}`}
+                    aria-hidden="true"
+                  />
+                  Demo
+                </Link>
+              </div>
             </li>
           );
         })}
@@ -207,21 +279,55 @@ const Index = () => (
       </div>
     </section>
 
-    {/* Creator / CTA */}
-    <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-      <div className="card relative overflow-hidden p-8 text-center">
+    {/* Creator */}
+    <section
+      aria-labelledby="creator-title"
+      className="mx-auto max-w-4xl px-4 py-12 sm:px-6"
+    >
+      <div className="card relative overflow-hidden p-8">
         <div
           aria-hidden="true"
           className="absolute inset-x-0 -top-24 mx-auto h-48 w-2/3 rounded-full bg-neon-pink/20 blur-3xl"
         />
-        <h2 className="text-2xl font-bold">
-          Made with ⚡ by {AppConfig.author}
-        </h2>
-        <p className="mx-auto mt-2 max-w-xl text-muted">
-          Decode Tools is a side project kept free by ads and the occasional
-          coffee — or battery. Ideas and bug reports are always welcome.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <div className="relative flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
+          <Image
+            src="/profile.jpg"
+            alt={`${AppConfig.author} on GitHub`}
+            width={128}
+            height={128}
+            className="size-28 shrink-0 rounded-full border-2 border-neon-cyan object-cover shadow-glow-cyan sm:size-32"
+          />
+          <div className="min-w-0 flex-1">
+            <p className="label">Made with ⚡ by</p>
+            <h2 id="creator-title" className="mt-1 text-2xl font-bold">
+              {AppConfig.author}
+            </h2>
+            <p className="mt-2 text-muted">
+              Software engineer building small, useful tools. Decode Tools is a
+              side project kept free by ads and the occasional coffee — or
+              battery. Ideas and bug reports are always welcome.
+            </p>
+            <ul
+              aria-label="Profiles"
+              className="mt-5 flex flex-wrap justify-center gap-2 sm:justify-start"
+            >
+              {PROFILES.map((p) => (
+                <li key={p.label}>
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`btn px-3.5 py-2 ${p.hover}`}
+                  >
+                    {p.icon}
+                    {p.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="relative mt-8 flex flex-wrap justify-center gap-3 border-t border-line pt-6">
           <a
             href={AppConfig.supportUrl}
             target="_blank"

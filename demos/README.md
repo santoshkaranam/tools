@@ -3,6 +3,10 @@
 Screen recordings of every page of the redesigned site, made from the
 production build (`yarn build`, served from `out/`).
 
+The site shows these on each tool page (**Watch demo**) and on the home page.
+`yarn build` / `yarn dev` copy them to `public/demos/`, so this folder is the
+only place to update them.
+
 | Page | Path | Demo |
 | --- | --- | --- |
 | Landing page + "paste anything" launcher | `/` | ![Landing](01-landing.gif) |
@@ -12,6 +16,7 @@ production build (`yarn build`, served from `out/`).
 | JSON formatter with error locations | `/json` | ![JSON](05-json.gif) |
 | Epoch converter with live clock | `/epoch` | ![Epoch](06-epoch.gif) |
 | Degrees ⇄ meters (latitude-aware) | `/deg2m` | ![Degrees to meters](07-deg2m.gif) |
+| Character & word counter | `/count` | ![Counter](11-count.gif) |
 | Cookie consent, dark/light theme, Privacy & Terms | `/privacy`, `/terms` | ![Theme and cookies](08-theme-and-cookies.gif) |
 | Mobile layout and menu | — | ![Mobile](09-mobile.gif) |
 | Old long URLs redirect to short paths, 404 page | `/urldecode` → `/url` … | ![Short paths](10-short-paths.gif) |

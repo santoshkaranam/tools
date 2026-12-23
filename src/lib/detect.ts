@@ -27,6 +27,8 @@ export function detectTools(raw: string): ToolId[] {
     const decoded = base64Decode(text);
     if (decoded.ok && !decoded.value.binary) add('base64');
   }
+  // Prose (several words) → counter; listed after any more specific match.
+  if (/\p{L}{2,}\s+\p{L}{2,}/u.test(text) && !/^[[{]/.test(text)) add('count');
   if (found.length === 0)
     add(/[^\x20-\x7E]|[\s&?=/]/.test(text) ? 'url' : 'base64');
   return found;

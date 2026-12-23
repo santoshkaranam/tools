@@ -60,3 +60,6 @@ __mocks__
 !.yarn/releases
 # amplify adapter output
 .amplify
+
+# copied from demos/ at build time
+public/demos

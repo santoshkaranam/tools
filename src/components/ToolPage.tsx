@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { AdSlot } from '@/components/Ads';
+import { DemoButton, DemoSection } from '@/components/Demo';
 import { Layout } from '@/components/Layout';
 import { Meta } from '@/layouts/Meta';
 import type { ToolId } from '@/lib/tools';
@@ -64,12 +65,20 @@ export function ToolPage({ id, title, description, children, about }: Props) {
               Runs locally in your browser — nothing is uploaded.
             </p>
           </div>
+          <div className="ml-auto hidden sm:block">
+            <DemoButton tool={tool} />
+          </div>
+        </div>
+        <div className="mt-4 sm:hidden">
+          <DemoButton tool={tool} />
         </div>
 
         <section aria-label="Tool" className="card mt-8 p-4 sm:p-6">
           {children}
         </section>
       </div>
+
+      <DemoSection tool={tool} />
 
       <div className="mt-10">
         <AdSlot slot="9989965966" />

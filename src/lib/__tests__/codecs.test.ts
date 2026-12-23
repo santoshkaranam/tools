@@ -12,6 +12,7 @@ import {
 } from '../geo';
 import { formatJson, jsonStats, minifyJson, parseJson } from '../json';
 import { decodeJwt, jwtStatus } from '../jwt';
+import { formatDuration, textStats, topWords } from '../textStats';
 import { parseUrl, urlDecode, urlEncode } from '../url';
 
 const b64url = (o: object) =>
@@ -224,7 +225,47 @@ describe('detectTools', () => {
     ['https://x.com/?q=a%20b', 'url'],
     ['SGVsbG8gd29ybGQ=', 'base64'],
     ['48.2082', 'deg2m'],
+    ['The quick brown fox jumps', 'count'],
   ])('suggests the right tool for %s', (input, tool) => {
     expect(detectTools(input)[0]).toBe(tool);
+  });
+});
+
+describe('textStats', () => {
+  it('counts characters, words, sentences, paragraphs and lines', () => {
+    const s = textStats("Hello world. Don't panic!\n\nSecond paragraph here.");
+    expect(s.words).toBe(7);
+    expect(s.sentences).toBe(3);
+    expect(s.paragraphs).toBe(2);
+    expect(s.lines).toBe(3);
+    expect(s.characters).toBe(49);
+    expect(s.charactersNoSpaces).toBe(42);
+  });
+
+  it('counts emoji and accents as single characters but multiple bytes', () => {
+    const s = textStats('café 👨‍👩‍👧');
+    expect(s.characters).toBe(6);
+    expect(s.bytes).toBe(24);
+    expect(s.words).toBe(1);
+  });
+
+  it('handles empty text', () => {
+    expect(textStats('')).toMatchObject({
+      characters: 0,
+      words: 0,
+      lines: 0,
+      sentences: 0,
+    });
+  });
+
+  it('estimates reading time and lists frequent words', () => {
+    const text = 'neon '.repeat(238);
+    expect(textStats(text).readingSeconds).toBe(60);
+    expect(formatDuration(60)).toBe('1 min');
+    expect(formatDuration(80)).toBe('1 min 20 sec');
+    expect(topWords('the cat and the cat and a dog')).toEqual([
+      ['cat', 2],
+      ['dog', 1],
+    ]);
   });
 });

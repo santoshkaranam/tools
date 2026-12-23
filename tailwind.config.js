@@ -23,6 +23,7 @@ module.exports = {
           violet: v('neon-violet'),
           yellow: v('neon-yellow'),
           orange: v('neon-orange'),
+          blue: v('neon-blue'),
         },
         danger: v('danger'),
       },
@@ -37,6 +38,7 @@ module.exports = {
         'glow-violet': '0 0 24px -4px rgb(var(--neon-violet) / var(--glow))',
         'glow-yellow': '0 0 24px -4px rgb(var(--neon-yellow) / var(--glow))',
         'glow-orange': '0 0 24px -4px rgb(var(--neon-orange) / var(--glow))',
+        'glow-blue': '0 0 24px -4px rgb(var(--neon-blue) / var(--glow))',
       },
       keyframes: {
         'fade-up': {

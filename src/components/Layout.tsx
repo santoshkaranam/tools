@@ -134,6 +134,24 @@ function Footer() {
             Fast, free developer utilities. Everything runs in your browser —
             nothing you paste is ever uploaded.
           </p>
+          <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            {[
+              ['GitHub', AppConfig.githubProfile],
+              ['LinkedIn', AppConfig.linkedin],
+              ['C# Corner', AppConfig.csharpCorner],
+            ].map(([label, href]) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted hover:text-neon-cyan"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         <div>
           <h2 className="label">Tools</h2>
