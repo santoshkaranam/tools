@@ -1,27 +1,22 @@
-describe('Seo metadata', () => {
-    describe('Verify SEO Metadata', () => {
-        it('should render SEO metadata on Index page', () => {
-            cy.visit('/');
+const PAGES = ['/', '/url/', '/base64/', '/jwt/', '/json/', '/epoch/', '/deg2m/', '/privacy/', '/terms/'];
 
-            // The Index page should have a page title
-            cy.title().should('not.be.empty');
-
-            // The Index page should also contain a meta description for SEO
-            cy.get('head meta[name="description"]')
-                .invoke('attr', 'content')
-                .should('not.be.empty');
-        });
-
-        it('should render SEO metadata on About page', () => {
-            cy.visit('/about');
-
-            // The About page should have a page title
-            cy.title().should('not.be.empty');
-
-            // The About page should also contain a meta description for SEO
-            cy.get('head meta[name="description"]')
-                .invoke('attr', 'content')
-                .should('not.be.empty');
-        });
+describe('SEO metadata', () => {
+  PAGES.forEach((path) => {
+    it(`has title, description and canonical on ${path}`, () => {
+      cy.visit(path);
+      cy.title().should('not.be.empty');
+      cy.get('head meta[name="description"]')
+        .invoke('attr', 'content')
+        .should('not.be.empty');
+      cy.get('head link[rel="canonical"]')
+        .invoke('attr', 'href')
+        .should('match', new RegExp(`${path}$`));
     });
+  });
+
+  it('marks legacy redirect pages as noindex', () => {
+    cy.request('/urldecode/')
+      .its('body')
+      .should('include', 'noindex');
+  });
 });

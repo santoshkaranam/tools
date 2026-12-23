@@ -1,0 +1,17 @@
+# Demos
+
+Screen recordings of every page of the redesigned site, made from the
+production build (`yarn build`, served from `out/`).
+
+| Page | Path | Demo |
+| --- | --- | --- |
+| Landing page + "paste anything" launcher | `/` | ![Landing](01-landing.gif) |
+| URL encode / decode with query-string breakdown | `/url` | ![URL](02-url.gif) |
+| Base64 (UTF-8 safe, URL-safe, binary → hex) | `/base64` | ![Base64](03-base64.gif) |
+| JWT decoder with expiry status | `/jwt` | ![JWT](04-jwt.gif) |
+| JSON formatter with error locations | `/json` | ![JSON](05-json.gif) |
+| Epoch converter with live clock | `/epoch` | ![Epoch](06-epoch.gif) |
+| Degrees ⇄ meters (latitude-aware) | `/deg2m` | ![Degrees to meters](07-deg2m.gif) |
+| Cookie consent, dark/light theme, Privacy & Terms | `/privacy`, `/terms` | ![Theme and cookies](08-theme-and-cookies.gif) |
+| Mobile layout and menu | — | ![Mobile](09-mobile.gif) |
+| Old long URLs redirect to short paths, 404 page | `/urldecode` → `/url` … | ![Short paths](10-short-paths.gif) |

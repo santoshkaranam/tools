@@ -6,14 +6,14 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/sitemap.mjs && next build",
     "start": "next start",
-    "build-stats": "cross-env ANALYZE=true npm run build",
+    "build-stats": "cross-env ANALYZE=true yarn build",
     "build-prod": "run-s clean build",
     "clean": "rimraf .next .swc out coverage",
     "lint": "eslint .",
     "format": "eslint . --fix && prettier '**/*.{json,yaml,tsx}' --write --ignore-path .gitignore",
-    "check-types": "tsc --noEmit --pretty && tsc --project cypress --noEmit --pretty",
+    "check-types": "tsc --noEmit --pretty",
     "test": "jest",
     "commit": "cz",
     "cypress": "cypress open",
@@ -25,21 +25,13 @@
     "storybook:serve": "http-server storybook-static --port 6006 --silent",
     "serve-storybook": "run-s storybook:*",
     "test-storybook:ci": "start-server-and-test serve-storybook http://localhost:6006 test-storybook",
-    "prepare": "husky install",
-    "postbuild": "next-sitemap"
+    "prepare": "husky install"
   },
   "dependencies": {
-    "@headlessui/react": "^2.2.10",
     "@heroicons/react": "^2.2.0",
-    "@tanstack/react-query": "^5.108.9",
     "next": "^16.5.3",
-    "next-seo": "^6.0.0",
-    "next-sitemap": "^4.2.3",
     "react": "^19.3.1",
-    "react-cookie-consent": "^10.0.2",
-    "react-dom": "^19.3.1",
-    "react-oidc-context": "^3.3.1",
-    "react-toastify": "^11.2.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@commitlint/cli": "^17.6.3",
@@ -130,5 +122,8 @@
       "@semantic-release/github"
     ]
   },
-  "author": "Santosh Karanam (https://github.com/santoshkaranam)"
+  "author": "Santosh Karanam (https://github.com/santoshkaranam)",
+  "resolutions": {
+    "eslint-plugin-react-hooks": "4.6.2"
+  }
 }

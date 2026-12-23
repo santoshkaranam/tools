@@ -1,75 +1,40 @@
 import Head from 'next/head';
-import { useRouter } from 'next/router';
-import { NextSeo } from 'next-seo';
 
-import { AppConfig } from '@/utils/AppConfig';
+import { AppConfig, SITE_URL } from '@/utils/AppConfig';
 
 type IMetaProps = {
   title: string;
   description: string;
-  canonical?: string;
+  /** Route path such as "/jwt"; used to build the canonical URL. */
+  path: string;
+  noindex?: boolean;
 };
 
-const Meta = (props: IMetaProps) => {
-  const router = useRouter();
+/** Page <head>: title, description, canonical, Open Graph and Twitter tags. */
+const Meta = ({ title, description, path, noindex }: IMetaProps) => {
+  const url = `${SITE_URL}${
+    path === '/' ? '/' : `${path.replace(/\/$/, '')}/`
+  }`;
+  const fullTitle = path === '/' ? title : `${title} | ${AppConfig.site_name}`;
 
   return (
-    <>
-      <Head>
-        <meta charSet="UTF-8" key="charset" />
-        <meta
-          name="viewport"
-          content="width=device-width,initial-scale=1"
-          key="viewport"
-        />
-        <meta name="description" content={props.description} />
-        <meta
-          name="keywords"
-          content="Free, free Online, online Decode, online decode, online Encode, online encode tools, tool, software, free online text decoding, free online text encoding, json, jwt, epoc, url, degree to meters, QR code"
-        />
-        <meta name="author" content="Santosh Karanam" />
-        <link
-          rel="apple-touch-icon"
-          href={`${router.basePath}/apple-touch-icon.png`}
-          key="apple"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="32x32"
-          href={`${router.basePath}/favicon-32x32.png`}
-          key="icon32"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="16x16"
-          href={`${router.basePath}/favicon-16x16.png`}
-          key="icon16"
-        />
-        <link
-          rel="icon"
-          href={`${router.basePath}/favicon.ico`}
-          key="favicon"
-        />
-      </Head>
-      <NextSeo
-        title={props.title}
-        description={props.description}
-        canonical={props.canonical}
-        twitter={{
-          handle: '@detools42',
-          site: 'https://decodetools.online/',
-        }}
-        openGraph={{
-          title: props.title,
-          description: props.description,
-          url: props.canonical,
-          locale: AppConfig.locale,
-          site_name: AppConfig.site_name,
-        }}
-      />
-    </>
+    <Head>
+      <title>{fullTitle}</title>
+      <meta name="description" content={description} />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="canonical" href={url} />
+      {noindex && <meta name="robots" content="noindex,follow" />}
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content={AppConfig.site_name} />
+      <meta property="og:title" content={fullTitle} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={url} />
+      <meta property="og:locale" content={AppConfig.locale} />
+      <meta name="twitter:card" content="summary" />
+      <meta name="twitter:site" content={AppConfig.twitter} />
+      <meta name="twitter:title" content={fullTitle} />
+      <meta name="twitter:description" content={description} />
+    </Head>
   );
 };
 

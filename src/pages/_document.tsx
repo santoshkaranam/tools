@@ -1,21 +1,37 @@
-import Document, { Head, Html, Main, NextScript } from 'next/document';
+import { Head, Html, Main, NextScript } from 'next/document';
 
+import { themeInitScript } from '@/lib/theme';
 import { AppConfig } from '@/utils/AppConfig';
 
-// Need to create a custom _document because i18n support is not compatible with `next export`.
-class MyDocument extends Document {
-  // eslint-disable-next-line class-methods-use-this
-  render() {
-    return (
-      <Html lang={AppConfig.locale}>
-        <Head />
-        <body>
-          <Main />
-          <NextScript />
-        </body>
-      </Html>
-    );
-  }
+export default function Document() {
+  return (
+    // Server HTML defaults to dark; the init script corrects it before paint.
+    <Html lang={AppConfig.locale} className="dark" suppressHydrationWarning>
+      <Head>
+        <meta charSet="UTF-8" />
+        <meta name="theme-color" content="#06060e" />
+        <meta name="author" content={AppConfig.author} />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link
+          rel="icon"
+          type="image/png"
+          sizes="32x32"
+          href="/favicon-32x32.png"
+        />
+        <link
+          rel="icon"
+          type="image/png"
+          sizes="16x16"
+          href="/favicon-16x16.png"
+        />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        {/* eslint-disable-next-line react/no-danger */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </Head>
+      <body>
+        <Main />
+        <NextScript />
+      </body>
+    </Html>
+  );
 }
-
-export default MyDocument;

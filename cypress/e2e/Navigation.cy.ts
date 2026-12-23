@@ -1,44 +1,49 @@
+const TOOLS = [
+  { path: '/url/', heading: 'URL Encode / Decode' },
+  { path: '/base64/', heading: 'Base64 Encode / Decode' },
+  { path: '/jwt/', heading: 'JWT Decoder' },
+  { path: '/json/', heading: 'JSON Formatter' },
+  { path: '/epoch/', heading: 'Epoch Converter' },
+  { path: '/deg2m/', heading: 'Degrees ⇄ Meters' },
+];
+
 describe('Navigation', () => {
-    describe('Static pages', () => {
-        it('should navigate to the about page', () => {
-            // Start from the index page
-            cy.visit('/');
+  beforeEach(() => {
+    cy.setCookie('dt-consent', 'essential');
+  });
 
-            // The index page should contain an h1
-            cy.findByRole('heading', {
-                name: 'Boilerplate code for your Nextjs project with Tailwind CSS',
-            });
-
-            // Find a link containing "About" text and click it
-            cy.findByRole('link', {name: 'About'}).click();
-
-            // The new url should include "/about"
-            cy.url().should('include', '/about');
-
-            // The new page should contain two "lorem ipsum" paragraphs
-            cy.findAllByText('Lorem ipsum dolor sit amet', {
-                exact: false,
-            }).should('have.length', 2);
-        });
-
-        it('should take screenshot of the homepage', () => {
-            cy.visit('/');
-
-            // Wait until the page is displayed
-            cy.findByRole('heading', {
-                name: 'Boilerplate code for your Nextjs project with Tailwind CSS',
-            });
-
-            cy.percySnapshot('Homepage');
-        });
-
-        it('should take screenshot of the About page', () => {
-            cy.visit('/about');
-
-            // Wait until the page is displayed
-            cy.findByRole('link', {name: 'About'});
-
-            cy.percySnapshot('About');
-        });
+  it('opens every tool from the landing page', () => {
+    TOOLS.forEach(({ path, heading }) => {
+      cy.visit('/');
+      cy.get(`#tools a[href="${path.replace(/\/$/, '')}"]`).click();
+      cy.location('pathname').should('eq', path);
+      cy.findByRole('heading', { level: 1, name: heading });
     });
+  });
+
+  it('redirects legacy URLs to the short paths', () => {
+    cy.visit('/jwtdecode/');
+    cy.location('pathname').should('eq', '/jwt/');
+  });
+
+  it('toggles between dark and light mode', () => {
+    cy.visit('/');
+    cy.get('html').should('have.class', 'dark');
+    cy.get('[data-testid=theme-toggle]').click();
+    cy.get('html').should('not.have.class', 'dark');
+    cy.reload();
+    cy.get('html').should('not.have.class', 'dark');
+  });
+
+  it('asks for cookie consent once', () => {
+    cy.clearCookies();
+    cy.visit('/');
+    cy.get('[data-testid=cookie-banner]').within(() => {
+      cy.findByRole('link', { name: 'Privacy Policy' });
+      cy.findByRole('link', { name: 'Terms of Use' });
+      cy.findByRole('button', { name: 'Essential only' }).click();
+    });
+    cy.reload();
+    cy.get('[data-testid=cookie-banner]').should('not.exist');
+  });
 });

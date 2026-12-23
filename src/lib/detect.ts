@@ -1,0 +1,58 @@
+import { base64Decode } from './base64';
+import type { ToolId } from './tools';
+
+/**
+ * Guesses which tool fits a pasted value, best match first.
+ * Heuristics only — the user always picks.
+ */
+export function detectTools(raw: string): ToolId[] {
+  const text = raw.trim();
+  if (!text) return [];
+  const found: ToolId[] = [];
+  const add = (id: ToolId) => !found.includes(id) && found.push(id);
+
+  if (/^(Bearer\s+)?eyJ[\w-]*\.[\w-]+\.[\w-]*$/.test(text)) add('jwt');
+  if (/^[[{]/.test(text)) add('json');
+  if (/^-?\d{9,19}(\.\d+)?$/.test(text)) add('epoch');
+  if (/^\d{4}-\d{2}-\d{2}([T ][\d:.]+(Z|[+-]\d{2}:?\d{2})?)?$/.test(text))
+    add('epoch');
+  if (/^-?\d{1,3}\.\d+$/.test(text) || /^-?\d{1,3}\s*°/.test(text))
+    add('deg2m');
+  if (/%[0-9A-Fa-f]{2}/.test(text) || /^https?:\/\//i.test(text)) add('url');
+  if (
+    text.length >= 8 &&
+    /^[A-Za-z0-9+/_-]+={0,2}$/.test(text) &&
+    !/^\d+$/.test(text)
+  ) {
+    const decoded = base64Decode(text);
+    if (decoded.ok && !decoded.value.binary) add('base64');
+  }
+  if (found.length === 0)
+    add(/[^\x20-\x7E]|[\s&?=/]/.test(text) ? 'url' : 'base64');
+  return found;
+}
+
+const HANDOFF_KEY = 'dt-handoff';
+
+/** Passes pasted text to a tool page without putting it in the URL. */
+export function handoff(tool: ToolId, value: string) {
+  try {
+    sessionStorage.setItem(HANDOFF_KEY, JSON.stringify({ tool, value }));
+  } catch {
+    // Storage blocked: the tool simply opens empty.
+  }
+}
+
+/** Reads (and clears) text handed off to this tool, if any. */
+export function takeHandoff(tool: ToolId): string | undefined {
+  try {
+    const raw = sessionStorage.getItem(HANDOFF_KEY);
+    if (!raw) return undefined;
+    const data = JSON.parse(raw) as { tool?: string; value?: string };
+    if (data.tool !== tool || typeof data.value !== 'string') return undefined;
+    sessionStorage.removeItem(HANDOFF_KEY);
+    return data.value;
+  } catch {
+    return undefined;
+  }
+}

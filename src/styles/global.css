@@ -1,14 +1,123 @@
 @tailwind base;
-
-
 @tailwind components;
-
 @tailwind utilities;
 
-.content p {
-    @apply my-6;
+/* Light theme: deep, readable versions of the neon palette. */
+:root {
+  --bg: 246 246 251;
+  --surface: 255 255 255;
+  --raised: 240 240 247;
+  --fg: 18 18 30;
+  --muted: 88 88 112;
+  --line: 218 218 232;
+  --neon-cyan: 8 131 163;
+  --neon-pink: 192 30 160;
+  --neon-lime: 21 128 61;
+  --neon-violet: 109 40 217;
+  --neon-yellow: 161 98 7;
+  --neon-orange: 194 65 12;
+  --danger: 220 38 38;
+  --glow: 0.25;
+  color-scheme: light;
 }
 
-.content ul {
-    @apply my-6;
+/* Dark theme: full neon. */
+.dark {
+  --bg: 6 6 14;
+  --surface: 14 14 28;
+  --raised: 22 22 40;
+  --fg: 236 236 248;
+  --muted: 150 150 180;
+  --line: 42 42 70;
+  --neon-cyan: 0 240 255;
+  --neon-pink: 255 46 196;
+  --neon-lime: 57 255 20;
+  --neon-violet: 176 102 255;
+  --neon-yellow: 250 255 0;
+  --neon-orange: 255 140 40;
+  --danger: 255 85 110;
+  --glow: 0.65;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    @apply bg-bg text-fg antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply min-h-screen bg-bg font-sans text-fg;
+  }
+
+  ::selection {
+    background: rgb(var(--neon-pink) / 0.35);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--neon-cyan));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Subtle neon grid behind the page. */
+  .bg-grid {
+    background-image: linear-gradient(rgb(var(--line) / 0.45) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--line) / 0.45) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+  }
+
+  .neon-text {
+    @apply bg-gradient-to-r from-neon-cyan via-neon-violet to-neon-pink bg-clip-text text-transparent;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-surface/80 backdrop-blur;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-raised px-3 py-1.5 text-sm font-medium text-fg transition hover:border-neon-cyan hover:text-neon-cyan disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-neon-cyan px-4 py-2 text-sm font-semibold text-bg shadow-glow-cyan transition hover:brightness-110;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-raised/60 px-3 py-2 font-mono text-sm text-fg placeholder:text-muted/70 focus:border-neon-cyan focus:outline-none focus:ring-1 focus:ring-neon-cyan;
+  }
+
+  .label {
+    @apply text-xs font-semibold uppercase tracking-wider text-muted;
+  }
+
+  .prose-tool {
+    @apply space-y-4 text-[15px] leading-relaxed text-muted;
+  }
+
+  .prose-tool h2 {
+    @apply pt-2 text-lg font-semibold text-fg;
+  }
+
+  .prose-tool code {
+    @apply rounded bg-raised px-1.5 py-0.5 font-mono text-[13px] text-neon-pink;
+  }
+
+  .prose-tool pre {
+    @apply overflow-x-auto rounded-xl border border-line bg-raised p-4 font-mono text-[13px] text-fg;
+  }
+
+  .prose-tool pre code {
+    @apply bg-transparent p-0 text-fg;
+  }
+
+  .prose-tool a {
+    @apply text-neon-cyan underline underline-offset-2 hover:brightness-125;
+  }
+
+  .prose-tool ul {
+    @apply list-disc space-y-1 pl-5;
+  }
 }
