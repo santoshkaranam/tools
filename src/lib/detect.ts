@@ -11,6 +11,8 @@ export function detectTools(raw: string): ToolId[] {
   const found: ToolId[] = [];
   const add = (id: ToolId) => !found.includes(id) && found.push(id);
 
+  if (/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(text)) add('color');
+  if (/^(rgb|hsl)a?\(/i.test(text)) add('color');
   if (/^(Bearer\s+)?eyJ[\w-]*\.[\w-]+\.[\w-]*$/.test(text)) add('jwt');
   if (/^[[{]/.test(text)) add('json');
   if (/^-?\d{9,19}(\.\d+)?$/.test(text)) add('epoch');

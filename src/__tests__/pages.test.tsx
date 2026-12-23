@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 
+import ColorPage from '@/pages/color';
 import CountPage from '@/pages/count';
 import Index from '@/pages/index';
 import JwtPage from '@/pages/jwt';
@@ -23,7 +24,7 @@ jest.mock('next/head', () => ({
 describe('landing page', () => {
   it('lists every tool with its short path', () => {
     render(<Index />);
-    ['/url', '/base64', '/jwt', '/json', '/epoch', '/deg2m', '/count'].forEach((p) => {
+    ['/url', '/base64', '/jwt', '/json', '/epoch', '/deg2m', '/count', '/color'].forEach((p) => {
       expect(screen.getAllByText(p).length).toBeGreaterThan(0);
     });
   });
@@ -66,6 +67,22 @@ describe('Counter tool', () => {
     });
     expect(screen.getByTestId('count-chars')).toHaveTextContent('16');
     expect(screen.getByTestId('count-words')).toHaveTextContent('3');
+  });
+});
+
+describe('Color tool', () => {
+  it('shows HEX and RGB values and copies a swatch on double-click', async () => {
+    const writeText = jest.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+    render(<ColorPage />);
+    fireEvent.change(screen.getByLabelText('Color value'), {
+      target: { value: 'rgb(59, 130, 246)' },
+    });
+    expect(screen.getByTestId('value-hex')).toHaveTextContent('#3b82f6');
+    expect(screen.getByTestId('value-rgb')).toHaveTextContent('rgb(59, 130, 246)');
+    fireEvent.doubleClick(screen.getByRole('button', { name: 'blue-700 #1d4ed8' }));
+    expect(writeText).toHaveBeenCalledWith('#1d4ed8');
+    expect(await screen.findByTestId('color-toast')).toHaveTextContent('Copied #1d4ed8');
   });
 });
 

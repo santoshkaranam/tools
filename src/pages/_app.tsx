@@ -2,6 +2,7 @@ import '../styles/global.css';
 
 import type { AppProps } from 'next/app';
 import { Inter, JetBrains_Mono } from 'next/font/google';
+import { useEffect } from 'react';
 
 // Self-hosted at build time by next/font: no requests to Google at runtime.
 const sans = Inter({
@@ -15,10 +16,17 @@ const mono = JetBrains_Mono({
   display: 'swap',
 });
 
-const MyApp = ({ Component, pageProps }: AppProps) => (
-  <div className={`${sans.variable} ${mono.variable} font-sans`}>
-    <Component {...pageProps} />
-  </div>
-);
+const MyApp = ({ Component, pageProps }: AppProps) => {
+  // Also expose the font variables on <body> so portals (toasts) get them.
+  useEffect(() => {
+    document.body.classList.add(sans.variable, mono.variable);
+  }, []);
+
+  return (
+    <div className={`${sans.variable} ${mono.variable} font-sans`}>
+      <Component {...pageProps} />
+    </div>
+  );
+};
 
 export default MyApp;

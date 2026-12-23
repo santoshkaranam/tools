@@ -17,6 +17,7 @@ you paste is uploaded. Neon dark mode by default, with a light theme toggle.
 | JSON Formatter | `/json` | Beautify/minify, 2/4/tab indent, sort keys, errors with line & column |
 | Epoch Converter | `/epoch` | Live clock, s/ms/µs/ns auto-detect, date → timestamp, UTC + local |
 | Degrees ⇄ Meters | `/deg2m` | WGS84 latitude-aware, DMS input, coordinate precision table |
+| Color Picker & Palettes | `/color` | HEX/RGB/HSL/HSV/OKLCH, Tailwind/CSS/spectrum/web-safe palettes, shades, harmonies, WCAG contrast, double-click to copy |
 | Character & Word Counter | `/count` | Emoji-aware characters, words, sentences, reading time, length limits, selection counts |
 
 The landing page has a "paste anything" box that detects the data type and
@@ -44,10 +45,10 @@ the Amplify URL).
 ## Project layout
 
 ```
-src/lib/          pure tool logic (url, base64, jwt, json, epoch, geo) + tests
+src/lib/          pure tool logic (url, base64, jwt, json, epoch, geo, text, color) + tests
 src/components/   Layout, ToolPage shell, CookieConsent, ThemeToggle, UI kit
 src/pages/        one file per route; legacy redirect pages; privacy & terms
-scripts/          sitemap generator (runs before next build)
+scripts/          build helpers: sitemap, demo copy, color data generator
 demos/            GIF recordings of every page
 ```
 

@@ -14,7 +14,8 @@ export type ToolId =
   | 'json'
   | 'epoch'
   | 'deg2m'
-  | 'count';
+  | 'count'
+  | 'color';
 
 export type Tool = {
   id: ToolId;
@@ -124,6 +125,18 @@ export const TOOLS: Tool[] = [
     accent: 'blue',
     glyph: 'Aa',
     demo: '11-count.gif',
+  },
+  {
+    id: 'color',
+    path: '/color',
+    name: 'Color Picker & Palettes',
+    short: 'Color',
+    tagline: 'HEX, RGB, HSL — double-click to copy',
+    description:
+      'Pick any color, browse Tailwind, CSS and spectrum palettes, generate shades and harmonies, and check contrast.',
+    accent: 'pink',
+    glyph: '#',
+    demo: '12-color.gif',
   },
 ];
 
