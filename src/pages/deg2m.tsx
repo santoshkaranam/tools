@@ -263,8 +263,6 @@ const Deg2mTool = () => {
 const Deg2mPage = () => (
   <ToolPage
     id="deg2m"
-    title="Degrees to Meters converter — latitude-aware"
-    description="Convert latitude/longitude degrees to meters and meters to degrees at any latitude using the WGS84 ellipsoid. Includes a coordinate precision table."
     about={
       <>
         <h2>Why does latitude matter?</h2>

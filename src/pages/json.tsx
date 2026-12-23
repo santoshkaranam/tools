@@ -195,8 +195,6 @@ const JsonTool = () => {
 const JsonPage = () => (
   <ToolPage
     id="json"
-    title="JSON Formatter & Validator — beautify or minify online"
-    description="Free online JSON formatter and validator. Beautify or minify JSON, sort keys and find syntax errors by line and column. Runs in your browser."
     about={
       <>
         <h2>Formatting JSON</h2>

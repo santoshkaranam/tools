@@ -192,8 +192,6 @@ const UrlTool = () => {
 const UrlPage = () => (
   <ToolPage
     id="url"
-    title="URL Encode / Decode online — percent-encoding tool"
-    description="Free online URL decoder and encoder. Decode %20-style escapes, inspect every query parameter, or encode text for use in links. Runs in your browser."
     about={
       <>
         <h2>What is URL encoding?</h2>

@@ -11,7 +11,18 @@ export default function Document() {
         <meta charSet="UTF-8" />
         <meta name="theme-color" content="#06060e" />
         <meta name="author" content={AppConfig.author} />
+        <meta name="application-name" content={AppConfig.site_name} />
+        <meta name="apple-mobile-web-app-title" content={AppConfig.site_name} />
+        <meta name="color-scheme" content="dark light" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="LLM summary"
+          href="/llms.txt"
+        />
         <link
           rel="icon"
           type="image/png"

@@ -101,7 +101,7 @@ export function formatDuration(seconds: number): string {
 
 /** Common length limits writers check against. */
 export const LIMITS = [
-  { label: 'X / Twitter post', max: 280, unit: 'characters' },
+  { label: 'X post', max: 280, unit: 'characters' },
   { label: 'SMS (1 message)', max: 160, unit: 'characters' },
   { label: 'SEO title', max: 60, unit: 'characters' },
   { label: 'Meta description', max: 160, unit: 'characters' },

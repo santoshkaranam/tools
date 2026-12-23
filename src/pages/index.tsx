@@ -17,9 +17,19 @@ import { ToolBadge } from '@/components/ToolPage';
 import { Meta } from '@/layouts/Meta';
 import { sizeBucket, track } from '@/lib/analytics';
 import { detectTools, handoff } from '@/lib/detect';
+import {
+  faqLd,
+  graph,
+  pageSeo,
+  personLd,
+  toolListLd,
+  websiteLd,
+} from '@/lib/seo';
 import type { ToolId } from '@/lib/tools';
 import { ACCENT, getTool, TOOLS } from '@/lib/tools';
 import { AppConfig } from '@/utils/AppConfig';
+
+const HOME = pageSeo('home');
 
 const FEATURES = [
   {
@@ -76,6 +86,21 @@ const PROFILES = [
         aria-hidden="true"
       >
         <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.84-2.05 3.78-2.05C21.6 8.65 22 11.3 22 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4V9Z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'X',
+    href: AppConfig.xUrl,
+    hover: 'hover:border-fg hover:text-fg',
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        className="size-4"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z" />
       </svg>
     ),
   },
@@ -164,9 +189,17 @@ function QuickLaunch() {
 const Index = () => (
   <Layout>
     <Meta
-      title={AppConfig.title}
-      description={AppConfig.description}
+      title={HOME.title}
+      description={HOME.description}
       path="/"
+      keywords={HOME.keywords}
+      image="home"
+      jsonLd={graph(
+        websiteLd(),
+        personLd(),
+        toolListLd(),
+        faqLd(HOME.faqs ?? [])
+      )}
     />
 
     {/* Hero */}
@@ -176,14 +209,11 @@ const Index = () => (
         100% client-side · free · no sign-up
       </p>
       <h1 className="mt-6 text-4xl font-extrabold tracking-tight sm:text-6xl">
-        Decode anything.
+        {HOME.h1}
         <br />
-        <span className="neon-text">Instantly. Privately.</span>
+        <span className="neon-text">Decode anything. Instantly.</span>
       </h1>
-      <p className="mx-auto mt-5 max-w-2xl text-lg text-muted">
-        A neon-fast toolbox for developers — URL, Base64, JWT, JSON, Unix time,
-        geo conversions and word counts that run entirely in your browser.
-      </p>
+      <p className="mx-auto mt-5 max-w-2xl text-lg text-muted">{HOME.intro}</p>
       <QuickLaunch />
     </section>
 
@@ -281,6 +311,32 @@ const Index = () => (
             <h3 className="mt-3 font-semibold">{f.title}</h3>
             <p className="mt-1 text-sm text-muted">{f.text}</p>
           </div>
+        ))}
+      </div>
+    </section>
+
+    {/* FAQ — visible answers for people, search engines and AI assistants */}
+    <section
+      aria-labelledby="home-faq"
+      className="mx-auto max-w-3xl px-4 py-12 sm:px-6"
+    >
+      <h2 id="home-faq" className="text-center text-2xl font-bold sm:text-3xl">
+        Frequently asked questions
+      </h2>
+      <div className="mt-8 space-y-2">
+        {(HOME.faqs ?? []).map((f) => (
+          <details
+            key={f.q}
+            className="group rounded-xl border border-line bg-surface/60 px-4 py-3 open:border-neon-cyan/40"
+          >
+            <summary className="cursor-pointer list-none font-semibold marker:hidden">
+              <span className="mr-2 inline-block text-neon-cyan transition group-open:rotate-90">
+                ›
+              </span>
+              {f.q}
+            </summary>
+            <p className="mt-2 text-muted">{f.a}</p>
+          </details>
         ))}
       </div>
     </section>

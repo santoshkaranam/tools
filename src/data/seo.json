@@ -1,0 +1,477 @@
+{
+  "home": {
+    "path": "/",
+    "title": "Free Online Developer Tools – JWT, JSON, Base64, UUID",
+    "description": "Free, private developer tools that run in your browser: JWT decoder, JSON formatter, Base64 and URL encoder, UUID generator, epoch converter and color picker.",
+    "h1": "Free online developer tools",
+    "catchphrase": "Decode anything. Instantly. Privately.",
+    "keywords": [
+      "free online developer tools",
+      "online developer tools",
+      "jwt decoder",
+      "json formatter",
+      "base64 decode",
+      "url decode",
+      "uuid generator",
+      "epoch converter",
+      "color picker",
+      "browser-based tools",
+      "no sign-up"
+    ],
+    "faqs": [
+      {
+        "q": "Are these developer tools free?",
+        "a": "Yes. Every tool is free with no sign-up, no usage limits and no account. The site is supported by optional ads."
+      },
+      {
+        "q": "Is my data uploaded anywhere?",
+        "a": "No. All tools run as JavaScript in your browser. Tokens, JSON, text and other input are never sent to a server, stored or logged."
+      },
+      {
+        "q": "Which tools are available?",
+        "a": "A URL encoder/decoder, Base64 encoder/decoder, JWT decoder, JSON formatter and validator, Unix epoch converter, degrees-to-meters converter, character and word counter, color picker with palettes, and a UUID/GUID generator."
+      },
+      {
+        "q": "Can I open a tool with my data already filled in?",
+        "a": "Yes. Add #input= followed by URL-encoded text to any tool URL, for example /jwt/#input=eyJ… . The part after # never leaves your browser."
+      }
+    ],
+    "intro": "A neon-fast toolbox of browser-based tools for developers: URL decode and encode, Base64 decode and encode, a JWT decoder, JSON formatter and validator, UUID generator, Unix epoch converter, color picker and more — all running privately in your browser."
+  },
+  "url": {
+    "title": "URL Decode & Encode Online – Percent-Encoding",
+    "h1": "URL Decoder & Encoder",
+    "description": "Free URL decoder and encoder. Decode %20 percent-encoding, encode text for links and see every query parameter of a URL — instantly, in your browser.",
+    "catchphrase": "Turn %20 soup into readable URLs.",
+    "keywords": [
+      "url decode",
+      "url encode",
+      "url decoder",
+      "url encoder online",
+      "decode url online",
+      "percent encoding",
+      "urlencode",
+      "query string parser"
+    ],
+    "features": [
+      "Live URL decoding and encoding as you type",
+      "encodeURIComponent and encodeURI (whole URL) modes",
+      "Treat + as space for form-encoded data",
+      "Breakdown of protocol, host, path, fragment and every query parameter",
+      "Clear error for malformed % escape sequences"
+    ],
+    "howTo": [
+      "Paste an encoded URL or text into the input box.",
+      "Choose Decode or Encode — the result updates as you type.",
+      "Copy the result or any individual query parameter."
+    ],
+    "faqs": [
+      {
+        "q": "What does %20 mean in a URL?",
+        "a": "%20 is a percent-encoded space. URLs can only contain certain ASCII characters, so other characters are written as % followed by the two hex digits of each UTF-8 byte."
+      },
+      {
+        "q": "What is the difference between encodeURI and encodeURIComponent?",
+        "a": "encodeURIComponent escapes everything except letters, digits and - _ . ! ~ * ' ( ), so it is right for a single query value. encodeURI keeps URL structure characters such as : / ? & = # and is meant for a whole URL."
+      },
+      {
+        "q": "Why do I see + instead of spaces?",
+        "a": "HTML forms encode spaces as + (application/x-www-form-urlencoded). Turn on \"Treat + as space\" to decode them correctly."
+      },
+      {
+        "q": "Why does decoding fail with a malformed URI error?",
+        "a": "A % sign must be followed by two hex digits, and the bytes must form valid UTF-8. The tool shows which escape sequence is invalid."
+      }
+    ],
+    "intro": "Use this free URL decoder and URL encoder online to URL decode percent-encoded links or URL encode text for safe use in query strings. Decode URL online in one paste: percent encoding such as %20, %2F or %C3%A9 is turned back into readable characters, and the built-in query string parser lists every parameter. It works like urlencode / urldecode in PHP and encodeURIComponent in JavaScript."
+  },
+  "base64": {
+    "title": "Base64 Decode & Encode Online – UTF-8 Safe",
+    "h1": "Base64 Decoder & Encoder",
+    "description": "Free Base64 decoder and encoder with full UTF-8 and emoji support, URL-safe Base64 (base64url) and binary detection. Convert Base64 to text and back instantly.",
+    "catchphrase": "Base64 that speaks every language — even emoji.",
+    "keywords": [
+      "base64 decode",
+      "base64 encode",
+      "base64 decoder",
+      "base64 encoder online",
+      "base64 to text",
+      "text to base64",
+      "base64url",
+      "decode base64 string",
+      "url-safe base64"
+    ],
+    "features": [
+      "Base64 to text and text to Base64 with full UTF-8 support",
+      "URL-safe Base64 (base64url) output; both variants accepted as input",
+      "Binary data detected and shown as a hex dump",
+      "Exact error messages for invalid characters, padding or length",
+      "Swap button to reverse the conversion"
+    ],
+    "howTo": [
+      "Pick Encode or Decode.",
+      "Type or paste text or Base64 — the result appears instantly.",
+      "Copy the output, or swap it back into the input."
+    ],
+    "faqs": [
+      {
+        "q": "How do I decode a Base64 string to text?",
+        "a": "Select Decode and paste the Base64 string. The text appears immediately. Standard and URL-safe Base64, with or without = padding, are both accepted."
+      },
+      {
+        "q": "Why does btoa() fail with emoji or accented characters?",
+        "a": "The browser's btoa() only accepts Latin-1 characters. This tool first converts text to UTF-8 bytes, so any Unicode text, including emoji, encodes correctly."
+      },
+      {
+        "q": "What is URL-safe Base64?",
+        "a": "base64url (RFC 4648 §5) replaces + with - and / with _ and usually drops = padding, so the result can be used in URLs and filenames. JWTs use it."
+      },
+      {
+        "q": "Is Base64 encryption?",
+        "a": "No. Base64 is an encoding that anyone can reverse. Never use it to protect secrets."
+      }
+    ],
+    "intro": "This Base64 decoder and Base64 encoder online lets you Base64 decode or Base64 encode any text in one step. Paste a value to decode Base64 strings to readable text (Base64 to text), or type text to convert text to Base64 — including emoji and accented characters. Standard Base64 and URL-safe base64url are both supported, and binary data is shown as hex."
+  },
+  "jwt": {
+    "title": "JWT Decoder – Decode JSON Web Tokens Online",
+    "h1": "JWT Decoder",
+    "description": "Decode JWT tokens online: view the header, payload and claims of any JSON Web Token with readable exp/iat dates and expiry status. Nothing leaves your browser.",
+    "catchphrase": "Paste a token. See what's inside.",
+    "keywords": [
+      "jwt decoder",
+      "decode jwt",
+      "jwt decode online",
+      "json web token decoder",
+      "jwt parser",
+      "jwt expiry checker",
+      "bearer token decoder",
+      "jwt viewer"
+    ],
+    "features": [
+      "Decodes header and payload of any JWT (base64url)",
+      "Colour-coded header, payload and signature",
+      "Human-readable exp, iat and nbf dates with expired / active status",
+      "Accepts tokens with a Bearer prefix",
+      "Warns about unsigned alg: none tokens; tokens never leave the browser"
+    ],
+    "howTo": [
+      "Paste your JWT (a leading \"Bearer \" is fine).",
+      "Read the decoded header, payload and claims table.",
+      "Check the badge to see whether the token is active or expired."
+    ],
+    "faqs": [
+      {
+        "q": "How do I decode a JWT?",
+        "a": "Paste the token into the box. Its three parts — header, payload and signature — are split on the dots, Base64URL-decoded and shown as formatted JSON."
+      },
+      {
+        "q": "Is it safe to paste a JWT into this decoder?",
+        "a": "Decoding runs entirely in your browser; the token is never sent anywhere. Still treat production tokens like passwords, because anyone holding a valid token can use it."
+      },
+      {
+        "q": "Does this tool verify the JWT signature?",
+        "a": "No. It decodes and displays the contents only. Always verify signatures server-side with the issuer's key before trusting claims."
+      },
+      {
+        "q": "How do I check if a JWT is expired?",
+        "a": "The exp claim is a Unix timestamp in seconds. The decoder converts it to a date and shows whether the token is active, expired or not yet valid (nbf)."
+      }
+    ],
+    "intro": "This JWT decoder lets you decode JWT tokens instantly — a JWT decode online with no server involved. As a JSON Web Token decoder and JWT parser it splits the token into header, payload and signature, while the built-in JWT expiry checker turns exp, iat and nbf into readable dates. Paste a bearer token straight from an Authorization header: this bearer token decoder and JWT viewer shows every claim."
+  },
+  "json": {
+    "title": "JSON Formatter, Validator & Beautifier",
+    "h1": "JSON Formatter & Validator",
+    "description": "Format, validate and beautify JSON online. Pretty-print or minify, sort keys, choose 2/4 spaces or tabs, and find syntax errors by exact line and column.",
+    "catchphrase": "Messy JSON in. Beautiful JSON out.",
+    "keywords": [
+      "json formatter",
+      "json beautifier",
+      "json validator",
+      "format json online",
+      "json pretty print",
+      "json minify",
+      "json lint",
+      "json viewer"
+    ],
+    "features": [
+      "Validates JSON as you type",
+      "Pretty-print with 2 spaces, 4 spaces or tabs, or minify",
+      "Sort object keys alphabetically",
+      "Syntax errors with exact line and column, click to jump to the error",
+      "Size, key count and nesting depth statistics"
+    ],
+    "howTo": [
+      "Paste JSON into the input box.",
+      "Pick Beautify or Minify and your indentation.",
+      "Fix any reported error, then copy the formatted JSON."
+    ],
+    "faqs": [
+      {
+        "q": "How do I format JSON online?",
+        "a": "Paste your JSON and it is validated and pretty-printed instantly. Choose the indentation, optionally sort keys, then copy the result."
+      },
+      {
+        "q": "Why is my JSON invalid?",
+        "a": "Common causes are trailing commas, single quotes instead of double quotes, unquoted property names and comments. The validator shows the exact line and column of the first error."
+      },
+      {
+        "q": "How do I minify JSON?",
+        "a": "Choose Minify to remove all whitespace, which makes payloads smaller for transport and storage."
+      },
+      {
+        "q": "Does JSON allow comments or trailing commas?",
+        "a": "No. Standard JSON (RFC 8259) allows neither. Formats such as JSONC or JSON5 do, but JSON.parse rejects them."
+      }
+    ],
+    "intro": "This JSON formatter, JSON beautifier and JSON validator lets you format JSON online as you type. Use JSON pretty print with 2 or 4 spaces or tabs, JSON minify to compress it to one line, and check it like a JSON lint tool — syntax errors are reported with the exact line and column. The JSON viewer also shows size, key count and nesting depth."
+  },
+  "epoch": {
+    "title": "Epoch Converter – Unix Timestamp to Date",
+    "h1": "Epoch & Unix Timestamp Converter",
+    "description": "Convert Unix epoch timestamps to human dates and dates to timestamps. Seconds, milliseconds, microseconds and nanoseconds auto-detected; UTC and local time.",
+    "catchphrase": "Unix time, human time — instantly.",
+    "keywords": [
+      "epoch converter",
+      "unix timestamp converter",
+      "timestamp to date",
+      "epoch to date",
+      "date to timestamp",
+      "unix time now",
+      "milliseconds to date",
+      "current unix timestamp"
+    ],
+    "features": [
+      "Live current Unix time in seconds and milliseconds",
+      "Auto-detects seconds, milliseconds, microseconds and nanoseconds",
+      "Converts dates and ISO 8601 strings back to timestamps",
+      "Shows UTC, local time zone, ISO 8601 and relative time",
+      "Date picker for quick conversions"
+    ],
+    "howTo": [
+      "Paste a Unix timestamp or type a date.",
+      "Read the date in UTC, your time zone and ISO 8601.",
+      "Copy the format you need."
+    ],
+    "faqs": [
+      {
+        "q": "What is a Unix timestamp?",
+        "a": "The number of seconds since 1970-01-01T00:00:00Z (the Unix epoch), not counting leap seconds. It is time-zone independent."
+      },
+      {
+        "q": "Is my timestamp in seconds or milliseconds?",
+        "a": "10 digits are usually seconds (APIs, databases, JWTs) and 13 digits milliseconds (JavaScript Date.now(), Java). The converter detects this automatically."
+      },
+      {
+        "q": "How do I get the current Unix time?",
+        "a": "It is shown live at the top of the page. In code: Math.floor(Date.now() / 1000) in JavaScript, time.time() in Python, DateTimeOffset.UtcNow.ToUnixTimeSeconds() in C#."
+      },
+      {
+        "q": "What is the year 2038 problem?",
+        "a": "Systems storing seconds in a signed 32-bit integer overflow at 2147483647, which is 2038-01-19 03:14:07 UTC."
+      }
+    ],
+    "intro": "This epoch converter is a Unix timestamp converter that works both ways: convert a timestamp to date (epoch to date) in UTC and your local time zone, or a date to timestamp in seconds or milliseconds. It shows Unix time now — the current Unix timestamp, updated every second — and converts milliseconds to date, as well as microseconds and nanoseconds."
+  },
+  "deg2m": {
+    "title": "Degrees to Meters – Lat/Long Converter",
+    "h1": "Degrees to Meters Converter",
+    "description": "Convert latitude and longitude degrees to meters and meters to degrees at any latitude (WGS84). See how many meters one decimal place of a GPS coordinate is.",
+    "catchphrase": "How far is 0.0001°? Now you know.",
+    "keywords": [
+      "degrees to meters",
+      "convert degrees to meters",
+      "latitude longitude to meters",
+      "decimal degrees to meters",
+      "meters to degrees",
+      "length of a degree of longitude",
+      "gps coordinate precision",
+      "decimal places accuracy"
+    ],
+    "features": [
+      "Degrees to meters and meters to degrees",
+      "Latitude-aware longitude scaling on the WGS84 ellipsoid",
+      "Accepts decimal degrees and degrees-minutes-seconds (DMS)",
+      "Coordinate precision table for 0–7 decimal places",
+      "City presets and a latitude slider"
+    ],
+    "howTo": [
+      "Enter a value in degrees (or meters).",
+      "Set the latitude of your area.",
+      "Read north–south and east–west distances."
+    ],
+    "faqs": [
+      {
+        "q": "How many meters is one degree of latitude?",
+        "a": "About 111 km: 110.57 km at the equator and 111.69 km at the poles."
+      },
+      {
+        "q": "How many meters is one degree of longitude?",
+        "a": "It depends on latitude: 111.32 km at the equator, about 78.8 km at 45°, 55.8 km at 60° and 0 at the poles."
+      },
+      {
+        "q": "How many decimal places do GPS coordinates need?",
+        "a": "5 decimal places give about 1.1 m precision, enough for most apps. 6 decimals give about 11 cm."
+      },
+      {
+        "q": "How accurate is this converter?",
+        "a": "It uses series expansions of the WGS84 ellipsoid that are accurate to about a centimetre for the length of a degree."
+      }
+    ],
+    "intro": "Convert degrees to meters at any latitude: this degrees to meters calculator turns latitude longitude to meters — decimal degrees to meters for north–south and east–west distances — and meters to degrees in reverse. Because the length of a degree of longitude shrinks towards the poles, it uses the WGS84 ellipsoid. The GPS coordinate precision table shows decimal places accuracy from 0 to 7 decimals."
+  },
+  "count": {
+    "title": "Character Counter & Word Counter Online",
+    "h1": "Character & Word Counter",
+    "description": "Count characters, words, sentences and lines online — with or without spaces — plus reading time and X, SMS, SEO title and meta description limit checks.",
+    "catchphrase": "Every character counts — we count them all.",
+    "keywords": [
+      "character counter",
+      "word counter",
+      "character count",
+      "word count online",
+      "count characters",
+      "letter counter",
+      "x character limit",
+      "reading time calculator"
+    ],
+    "features": [
+      "Characters with and without spaces, words, sentences, paragraphs and lines",
+      "Emoji-aware character counting and UTF-8 byte size",
+      "Reading and speaking time estimates",
+      "Length limits for X posts, SMS, SEO titles and meta descriptions",
+      "Most frequent words and selection counting"
+    ],
+    "howTo": [
+      "Type or paste your text.",
+      "Read the character and word counts as you type.",
+      "Select part of the text to count only the selection."
+    ],
+    "faqs": [
+      {
+        "q": "How are characters counted?",
+        "a": "As people see them: an emoji or accented letter counts as one character, even if it is stored as several code units. The UTF-8 byte size is shown separately."
+      },
+      {
+        "q": "Does the character count include spaces?",
+        "a": "Both are shown: characters with spaces and characters without spaces."
+      },
+      {
+        "q": "What is the character limit on X?",
+        "a": "A standard X post allows 280 characters. The counter shows how close your text is to the X, SMS, SEO title and meta description limits."
+      },
+      {
+        "q": "How is reading time calculated?",
+        "a": "Using an average of 238 words per minute for silent reading and 150 words per minute for speaking."
+      }
+    ],
+    "intro": "This character counter and word counter shows the character count and word count online as you type. Count characters with or without spaces, letters, words, sentences and lines — a letter counter that handles emoji correctly. Check your text against the X character limit (280), SMS and SEO limits, and use the reading time calculator to see how long it takes to read or speak."
+  },
+  "color": {
+    "title": "Color Picker – HEX, RGB, HSL Codes & Palettes",
+    "h1": "Color Picker & Palette Generator",
+    "description": "Free color picker: get HEX, RGB, HSL and OKLCH codes, browse Tailwind and CSS palettes, generate shades and harmonies, and check WCAG color contrast.",
+    "catchphrase": "Every color, every code — double-click to copy.",
+    "keywords": [
+      "color picker",
+      "hex color picker",
+      "hex to rgb",
+      "rgb to hex",
+      "color palette generator",
+      "tailwind colors",
+      "css color names",
+      "color contrast checker"
+    ],
+    "features": [
+      "HEX, RGB, HSL, HSV and OKLCH values with one-click and double-click copy",
+      "Tailwind, CSS named, Flat UI, neon, web-safe and spectrum palettes",
+      "Tailwind-style 50–950 shades exportable as CSS variables",
+      "Complementary, analogous, triadic and other harmonies",
+      "WCAG contrast ratio against white and black; eyedropper and shareable links"
+    ],
+    "howTo": [
+      "Pick a color with the picker, a palette or by typing any color code.",
+      "Copy HEX, RGB or HSL — or double-click any swatch.",
+      "Generate shades or harmonies and check contrast."
+    ],
+    "faqs": [
+      {
+        "q": "How do I convert HEX to RGB?",
+        "a": "Type or paste the HEX code (for example #ff2ec4) and the RGB value — rgb(255, 46, 196) — is shown instantly along with HSL, HSV and OKLCH."
+      },
+      {
+        "q": "How do I copy a color code?",
+        "a": "Double-click any swatch to copy it in your chosen format (HEX, RGB or HSL), or use the copy button next to each value."
+      },
+      {
+        "q": "What contrast ratio do I need for accessible text?",
+        "a": "WCAG 2 requires at least 4.5:1 for normal text (AA), 3:1 for large text and 7:1 for AAA."
+      },
+      {
+        "q": "Can I use the Tailwind CSS color palette?",
+        "a": "Yes. All 22 Tailwind colors with shades 50–950 are included, and any color shows its nearest Tailwind name."
+      }
+    ],
+    "intro": "This color picker is a HEX color picker and converter for developers: convert HEX to RGB, RGB to HEX, and to HSL or OKLCH in one click. Browse Tailwind colors and all 148 CSS color names, use the color palette generator for shades and harmonies, and check accessibility with the color contrast checker (WCAG AA and AAA)."
+  },
+  "uuid": {
+    "title": "UUID Generator – GUID, v4 & v7 UUIDs Online",
+    "h1": "UUID / GUID Generator",
+    "description": "Generate UUIDs and GUIDs online: random v4, sortable v7, v1 and name-based v5, in bulk up to 1000. Format for C#, SQL or JSON and validate any UUID.",
+    "catchphrase": "One ID or a thousand — unique every time.",
+    "keywords": [
+      "uuid generator",
+      "guid generator",
+      "uuid v4 generator",
+      "uuid v7",
+      "generate uuid online",
+      "random uuid",
+      "bulk uuid generator",
+      "uuid validator"
+    ],
+    "features": [
+      "UUID v4, v7, v1 and v5, plus nil and max",
+      "Bulk generation up to 1000 at once",
+      "Uppercase, no hyphens, {braces}, urn:uuid: and quoted formats",
+      "Copy all or download as .txt",
+      "UUID validator showing version, variant and embedded timestamp"
+    ],
+    "howTo": [
+      "Choose a UUID version and how many you need.",
+      "Pick a format (uppercase, braces, quotes…).",
+      "Click a UUID to copy it, or copy / download them all."
+    ],
+    "faqs": [
+      {
+        "q": "What is the difference between a UUID and a GUID?",
+        "a": "None in practice: both are 128-bit identifiers written as 32 hex digits (8-4-4-4-12). GUID is Microsoft's name; UUID is the standard name (RFC 9562)."
+      },
+      {
+        "q": "Which UUID version should I use?",
+        "a": "v4 for general random IDs; v7 for database primary keys because it sorts by creation time; v5 when the same input must always produce the same ID."
+      },
+      {
+        "q": "Can two UUID v4 values collide?",
+        "a": "Practically never: v4 has 122 random bits, about 5.3 × 10^36 possibilities."
+      },
+      {
+        "q": "How do I generate a UUID in code?",
+        "a": "crypto.randomUUID() in JavaScript, Guid.NewGuid() in C#, uuid.uuid4() in Python and gen_random_uuid() in PostgreSQL."
+      }
+    ],
+    "intro": "This UUID generator and GUID generator works as a UUID v4 generator for random UUID values, and also creates time-ordered UUID v7, v1 and name-based v5 identifiers. Generate UUID online one at a time, or use it as a bulk UUID generator for up to 1000 IDs formatted for C#, SQL, JSON or JavaScript. The built-in UUID validator checks any UUID and shows its version and timestamp."
+  },
+  "privacy": {
+    "path": "/privacy",
+    "title": "Privacy Policy",
+    "description": "How Decode Tools handles your data: every tool runs in your browser, analytics are cookieless and anonymous, and ads load only with your consent.",
+    "keywords": ["privacy policy", "decode tools privacy"]
+  },
+  "terms": {
+    "path": "/terms",
+    "title": "Terms of Use",
+    "description": "Terms of use for Decode Tools: free, browser-based developer utilities provided as-is under the MIT License, without warranty. Please read before use.",
+    "keywords": ["terms of use", "decode tools terms"]
+  }
+}

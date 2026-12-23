@@ -199,8 +199,6 @@ const EpochTool = () => {
 const EpochPage = () => (
   <ToolPage
     id="epoch"
-    title="Epoch Converter — Unix timestamp to date and back"
-    description="Free Unix epoch converter. Convert timestamps in seconds, milliseconds, microseconds or nanoseconds to dates in UTC and local time, and dates back to timestamps."
     about={
       <>
         <h2>What is Unix time?</h2>

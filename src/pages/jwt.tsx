@@ -237,8 +237,6 @@ const JwtTool = () => {
 const JwtPage = () => (
   <ToolPage
     id="jwt"
-    title="JWT Decoder — decode JSON Web Tokens online"
-    description="Free online JWT decoder. See the header, payload and claims of a JSON Web Token with human-readable expiry. Tokens never leave your browser."
     about={
       <>
         <h2>Anatomy of a JWT</h2>

@@ -175,8 +175,6 @@ const Base64Tool = () => {
 const Base64Page = () => (
   <ToolPage
     id="base64"
-    title="Base64 Encode / Decode online — UTF-8 safe"
-    description="Free online Base64 encoder and decoder with full Unicode (UTF-8) support, URL-safe Base64 and binary detection. Runs entirely in your browser."
     about={
       <>
         <h2>What is Base64?</h2>

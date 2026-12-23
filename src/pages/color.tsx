@@ -204,7 +204,9 @@ const ColorTool = () => {
             type="button"
             onDoubleClick={() => copy(hex)}
             title="Double-click to copy"
-            aria-label={`Selected color ${hex}. Double-click to copy.`}
+            aria-label={`${hex} ${formatRgb(
+              rgb
+            )} — selected color, double-click to copy`}
             data-testid="color-preview"
             className="flex h-44 w-full flex-col items-start justify-end rounded-2xl border border-line p-4 text-left shadow-lg transition"
             style={{
@@ -213,7 +215,7 @@ const ColorTool = () => {
               boxShadow: `0 0 48px -12px ${hex}`,
             }}
           >
-            <span className="font-mono text-2xl font-bold">{hex}</span>
+            <span className="font-mono text-2xl font-bold">{hex}</span>{' '}
             <span className="font-mono text-sm opacity-80">
               {formatRgb(rgb)}
             </span>
@@ -292,9 +294,25 @@ const ColorTool = () => {
                   <div
                     className="px-3 py-2.5"
                     style={{ backgroundColor: c.bg, color: hex }}
+                    // Visual sample only — it is meant to show poor contrast.
+                    // The ratio and rating below are the accessible version.
+                    aria-hidden="true"
                   >
-                    <p className="text-lg font-bold leading-tight">Aa Text</p>
-                    <p className="text-xs">The quick brown fox</p>
+                    {/* SVG text: a visual sample of (possibly poor) contrast */}
+                    <svg width="100%" height="42" role="presentation">
+                      <text
+                        x="0"
+                        y="17"
+                        fill={hex}
+                        fontSize="18"
+                        fontWeight="700"
+                      >
+                        Aa Text
+                      </text>
+                      <text x="0" y="36" fill={hex} fontSize="12">
+                        The quick brown fox
+                      </text>
+                    </svg>
                   </div>
                   <div className="flex items-center justify-between gap-2 bg-raised px-3 py-1.5 text-xs">
                     <span className="text-muted">
@@ -594,8 +612,6 @@ const ColorTool = () => {
 const ColorPage = () => (
   <ToolPage
     id="color"
-    title="Color Picker — HEX, RGB, HSL, palettes & contrast"
-    description="Free color picker for developers. Pick any color, browse Tailwind, CSS named and spectrum palettes, generate shades and harmonies, check WCAG contrast, and double-click to copy HEX, RGB or HSL."
     about={
       <>
         <h2>Picking and copying colors</h2>

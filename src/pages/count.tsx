@@ -209,8 +209,6 @@ const CountTool = () => {
 const CountPage = () => (
   <ToolPage
     id="count"
-    title="Character Counter & Word Counter online"
-    description="Free online character and word counter. Count characters with and without spaces, words, sentences, lines and bytes, estimate reading time and check X/Twitter, SMS and SEO limits."
     about={
       <>
         <h2>How characters are counted</h2>

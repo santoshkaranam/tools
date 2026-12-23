@@ -16,6 +16,8 @@ const mono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
   display: 'swap',
+  // Code font is rarely above the fold; don't compete with critical requests.
+  preload: false,
 });
 
 const MyApp = ({ Component, pageProps }: AppProps) => {

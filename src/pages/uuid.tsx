@@ -442,8 +442,6 @@ const UuidTool = () => {
 const UuidPage = () => (
   <ToolPage
     id="uuid"
-    title="UUID / GUID Generator — v4, v7, v1, v5 online"
-    description="Free online UUID and GUID generator. Create random v4, time-ordered v7, v1 and name-based v5 UUIDs in bulk, format them for C#, SQL or JSON, and inspect any UUID. Generated securely in your browser."
     about={
       <>
         <h2>UUID or GUID?</h2>

@@ -10,7 +10,9 @@ export const AppConfig = {
     'Free developer tools that run entirely in your browser: URL, Base64, JWT, JSON, Unix epoch and degree-to-meter converters.',
   locale: 'en',
   author: 'Santosh Karanam',
-  twitter: '@santoshkaranam1',
+  /** X (formerly Twitter). */
+  xHandle: '@kast_knight',
+  xUrl: 'https://x.com/kast_knight',
   github: 'https://github.com/santoshkaranam/tools',
   githubProfile: 'https://github.com/santoshkaranam',
   linkedin: 'https://www.linkedin.com/in/santoshkaranam',

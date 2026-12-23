@@ -138,6 +138,7 @@ function Footer() {
             {[
               ['GitHub', AppConfig.githubProfile],
               ['LinkedIn', AppConfig.linkedin],
+              ['X', AppConfig.xUrl],
               ['C# Corner', AppConfig.csharpCorner],
             ].map(([label, href]) => (
               <li key={label}>
