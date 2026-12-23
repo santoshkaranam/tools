@@ -1,7 +1,5 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
-import { useEffect } from 'react';
 
 import { Layout } from '@/components/Layout';
 import type { ToolId } from '@/lib/tools';
@@ -11,16 +9,14 @@ import { SITE_URL } from '@/utils/AppConfig';
 /**
  * Old long URLs (/urldecode, /jwtdecode, …) are kept as tiny pages that send
  * visitors and search engines to the new short path. A static export can't
- * issue HTTP 301s, so we use meta refresh (works without JS) + router.replace.
+ * issue HTTP 301s; a 0-second meta refresh is the next best thing (search
+ * engines treat it as a permanent redirect) and works without JavaScript.
+ * We deliberately don't also call router.replace: doing both caused a
+ * double navigation on slower connections.
  */
 export function LegacyRedirect({ to }: { to: ToolId }) {
-  const router = useRouter();
   const tool = getTool(to);
   const target = `${tool.path}/`;
-
-  useEffect(() => {
-    router.replace(target);
-  }, [router, target]);
 
   return (
     <Layout>
