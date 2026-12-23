@@ -1,7 +1,6 @@
 {
   "name": "tools",
   "version": "1.0.0",
-  "packageManager": "npm@10.7.0",
   "engines": {
     "node": ">=20.9.0"
   },

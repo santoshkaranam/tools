@@ -56,4 +56,7 @@ __mocks__
 
 
 /seo/
-.yarn
+.yarn/*
+!.yarn/releases
+# amplify adapter output
+.amplify
