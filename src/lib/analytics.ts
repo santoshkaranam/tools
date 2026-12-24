@@ -7,12 +7,12 @@
  *  - Umami is cookieless; it is disabled when the user picks
  *    "Essential only" or opts out on the privacy page
  */
-import { SITE_URL } from '@/utils/AppConfig';
+import { SITE_HOSTS } from '@/utils/AppConfig';
 
 export const UMAMI_SRC = 'https://cloud.umami.is/script.js';
 export const UMAMI_WEBSITE_ID = '620d64e5-c273-4b04-a48e-f4ee45d69e99';
-/** Only the production host is tracked, so dev and test runs stay out. */
-export const UMAMI_DOMAINS = new URL(SITE_URL).hostname;
+/** Only production hosts are tracked, so dev and test runs stay out. */
+export const UMAMI_DOMAINS = SITE_HOSTS.join(',');
 
 /** Umami's own flag: when set, the script sends nothing. */
 const UMAMI_DISABLED_KEY = 'umami.disabled';

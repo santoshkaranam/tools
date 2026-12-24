@@ -14,7 +14,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://tools-8jae3n.amplify.app').replace(/\/$/, '');
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://decode-tools.online').replace(/\/$/, '');
 const root = process.cwd();
 const out = (f, body) => writeFileSync(join(root, 'public', f), body);
 const seo = JSON.parse(readFileSync(join(root, 'src', 'data', 'seo.json'), 'utf8'));

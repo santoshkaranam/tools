@@ -91,7 +91,7 @@ function ColorField({
 
 const QrTool = () => {
   const [kind, setKind] = useState<Kind>('text');
-  const [text, setText] = useState('https://tools-8jae3n.amplify.app/qr/');
+  const [text, setText] = useState('https://decode-tools.online/qr/');
   const [wifi, setWifi] = useState({
     ssid: '',
     password: '',

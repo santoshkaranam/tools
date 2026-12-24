@@ -3,7 +3,7 @@
 Fast, private developer utilities that run entirely in the browser — nothing
 you paste is uploaded. Neon dark mode by default, with a light theme toggle.
 
-**Live:** https://tools-8jae3n.amplify.app
+**Live:** https://decode-tools.online
 
 ![Landing page](demos/01-landing.gif)
 
@@ -13,13 +13,13 @@ you paste is uploaded. Neon dark mode by default, with a light theme toggle.
 
 | Group | Tools |
 | --- | --- |
-| [Encoders & Decoders](https://tools-8jae3n.amplify.app/encoders/) `/encoders` | URL `/url`, Base64 `/base64`, JWT `/jwt`, Escape / Unescape `/escape` |
-| [Formatters & Validators](https://tools-8jae3n.amplify.app/formatters/) `/formatters` | JSON `/json`, YAML `/yaml`, TOML `/toml` — validate and convert between all three |
-| [Generators](https://tools-8jae3n.amplify.app/generators/) `/generators` | UUID `/uuid`, Regex `/regex`, Cron `/cron`, QR code `/qr`, Color `/color` |
-| [Converters](https://tools-8jae3n.amplify.app/converters/) `/converters` | Epoch `/epoch`, Number base `/base`, Roman numerals `/roman` |
-| [GIS & Maps](https://tools-8jae3n.amplify.app/gis/) `/gis` | GeoJSON editor `/gis/geojson` (Leaflet + OSM, drawing, GeoParquet import), Degrees ⇄ meters `/gis/deg2m` |
-| [Text Tools](https://tools-8jae3n.amplify.app/text/) `/text` | Character counter `/count`, Case converter `/case`, Text → HTML `/html` |
-| [Utilities](https://tools-8jae3n.amplify.app/utilities/) `/utilities` | Bulk image downloader `/images`, Device & browser info `/device` |
+| [Encoders & Decoders](https://decode-tools.online/encoders/) `/encoders` | URL `/url`, Base64 `/base64`, JWT `/jwt`, Escape / Unescape `/escape` |
+| [Formatters & Validators](https://decode-tools.online/formatters/) `/formatters` | JSON `/json`, YAML `/yaml`, TOML `/toml` — validate and convert between all three |
+| [Generators](https://decode-tools.online/generators/) `/generators` | UUID `/uuid`, Regex `/regex`, Cron `/cron`, QR code `/qr`, Color `/color` |
+| [Converters](https://decode-tools.online/converters/) `/converters` | Epoch `/epoch`, Number base `/base`, Roman numerals `/roman` |
+| [GIS & Maps](https://decode-tools.online/gis/) `/gis` | GeoJSON editor `/gis/geojson` (Leaflet + OSM, drawing, GeoParquet import), Degrees ⇄ meters `/gis/deg2m` |
+| [Text Tools](https://decode-tools.online/text/) `/text` | Character counter `/count`, Case converter `/case`, Text → HTML `/html` |
+| [Utilities](https://decode-tools.online/utilities/) `/utilities` | Bulk image downloader `/images`, Device & browser info `/device` |
 
 The landing page has a "paste anything" box that detects the data type and
 opens the right tool. Old URLs (`/urldecode`, `/jwtdecode`, …) redirect to the
@@ -41,7 +41,8 @@ yarn test           # Jest unit + component tests
 ```
 
 Set `NEXT_PUBLIC_SITE_URL` to change the canonical/sitemap domain (defaults to
-the Amplify URL).
+https://decode-tools.online; https://decode-tools.info and the Amplify URL are
+alternate hosts that canonicalise to it).
 
 ## Project layout
 

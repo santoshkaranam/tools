@@ -25,7 +25,7 @@ const INPUT_LABEL: Record<Mode, string> = {
 const RICH_SAMPLE = `<h2 style="font-family:Calibri;color:#1F3864">Quarterly <span style="font-weight:700">update</span></h2>
 <p class="MsoNormal" style="margin:0;font-size:11pt">We shipped <span style="font-style:italic">three</span> new tools and fixed <b>12 bugs</b>.<o:p></o:p></p>
 <p class="MsoListParagraph" style="mso-list:l0 level1 lfo1">· Faster JSON formatter</p>
-<p class="MsoListParagraph" style="mso-list:l0 level1 lfo1">· New <a href="https://tools-8jae3n.amplify.app/qr/">QR code generator</a></p>
+<p class="MsoListParagraph" style="mso-list:l0 level1 lfo1">· New <a href="https://decode-tools.online/qr/">QR code generator</a></p>
 <p class="MsoNormal">&nbsp;</p>
 <p>Thanks for reading! <span style="color:red" onclick="alert(1)">Unsafe handlers are removed.</span></p>`;
 
@@ -34,7 +34,7 @@ const MD_SAMPLE = `# Release notes
 We shipped **three** new tools and fixed _12 bugs_.
 
 - Faster JSON formatter
-- New [QR code generator](https://tools-8jae3n.amplify.app/qr/)
+- New [QR code generator](https://decode-tools.online/qr/)
 
 | Tool | Status |
 | ---- | ------ |

@@ -1,5 +1,7 @@
 import {
+  AcademicCapIcon,
   ArrowRightIcon,
+  BuildingLibraryIcon,
   BoltIcon,
   CodeBracketIcon,
   LockClosedIcon,
@@ -113,6 +115,28 @@ const PROFILES = [
         C#
       </span>
     ),
+  },
+  {
+    label: 'Google Scholar',
+    href: AppConfig.googleScholar,
+    hover: 'hover:border-neon-cyan hover:text-neon-cyan',
+    icon: <AcademicCapIcon className="size-4" aria-hidden="true" />,
+  },
+  {
+    label: 'ResearchGate',
+    href: AppConfig.researchGate,
+    hover: 'hover:border-neon-lime hover:text-neon-lime',
+    icon: (
+      <span aria-hidden="true" className="font-mono text-xs font-bold">
+        RG
+      </span>
+    ),
+  },
+  {
+    label: 'IIASA',
+    href: AppConfig.iiasa,
+    hover: 'hover:border-neon-pink hover:text-neon-pink',
+    icon: <BuildingLibraryIcon className="size-4" aria-hidden="true" />,
   },
 ];
 

@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AdsScript } from '@/components/Ads';
 import { CookieConsent } from '@/components/CookieConsent';
 import { Logo } from '@/components/Logo';
+import { ShareButton } from '@/components/ShareButton';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { resetConsent } from '@/lib/consent';
 import type { Group, GroupId } from '@/lib/tools';
@@ -258,6 +259,9 @@ function Footer() {
               ['LinkedIn', AppConfig.linkedin],
               ['X', AppConfig.xUrl],
               ['C# Corner', AppConfig.csharpCorner],
+              ['Google Scholar', AppConfig.googleScholar],
+              ['ResearchGate', AppConfig.researchGate],
+              ['IIASA', AppConfig.iiasa],
             ].map(([label, href]) => (
               <li key={label}>
                 <a
@@ -367,6 +371,7 @@ export function Layout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
+      <ShareButton />
       <CookieConsent />
       <AdsScript />
     </div>

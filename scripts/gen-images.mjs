@@ -17,7 +17,7 @@ const root = process.cwd();
 const pub = (...p) => join(root, 'public', ...p);
 const seo = JSON.parse(readFileSync(join(root, 'src', 'data', 'seo.json'), 'utf8'));
 const { TOOLS, GROUPS } = await import('../src/lib/tools.ts');
-const host = (process.env.NEXT_PUBLIC_SITE_URL || 'https://tools-8jae3n.amplify.app').replace(/^https?:\/\//, '').replace(/\/$/, '');
+const host = (process.env.NEXT_PUBLIC_SITE_URL || 'https://decode-tools.online').replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 const ACCENT = {
   cyan: '#00f0ff', pink: '#ff2ec4', lime: '#39ff14', violet: '#b066ff',

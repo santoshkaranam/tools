@@ -55,6 +55,9 @@ export function personLd(): JsonLd {
       AppConfig.linkedin,
       AppConfig.xUrl,
       AppConfig.csharpCorner,
+      AppConfig.googleScholar,
+      AppConfig.researchGate,
+      AppConfig.iiasa,
     ],
   };
 }

@@ -374,7 +374,7 @@ describe('QR codes', () => {
   };
 
   it.each([
-    'https://tools-8jae3n.amplify.app/qr/',
+    'https://decode-tools.online/qr/',
     'Héllo wörld — 你好 😀',
     wifiPayload({
       ssid: 'Neon;Net',
