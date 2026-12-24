@@ -320,7 +320,8 @@
         "a": "It uses series expansions of the WGS84 ellipsoid that are accurate to about a centimetre for the length of a degree."
       }
     ],
-    "intro": "Convert degrees to meters at any latitude: this degrees to meters calculator turns latitude longitude to meters — decimal degrees to meters for north–south and east–west distances — and meters to degrees in reverse. Because the length of a degree of longitude shrinks towards the poles, it uses the WGS84 ellipsoid. The GPS coordinate precision table shows decimal places accuracy from 0 to 7 decimals."
+    "intro": "Convert degrees to meters at any latitude: this degrees to meters calculator turns latitude longitude to meters — decimal degrees to meters for north–south and east–west distances — and meters to degrees in reverse. Because the length of a degree of longitude shrinks towards the poles, it uses the WGS84 ellipsoid. The GPS coordinate precision table shows decimal places accuracy from 0 to 7 decimals.",
+    "path": "/gis/deg2m"
   },
   "count": {
     "title": "Character Counter & Word Counter Online",
@@ -564,20 +565,19 @@
   },
   "converters": {
     "path": "/converters",
-    "title": "Online Converters – Epoch, Base, Roman, Geo",
+    "title": "Online Converters – Epoch, Number Base, Roman",
     "h1": "Converters",
-    "description": "Free online converters for developers: Unix epoch timestamps, number bases (binary, hex, octal), Roman numerals and degrees to meters.",
+    "description": "Free online converters for developers: Unix epoch timestamps to dates, number bases (binary, hex, octal, any base to 36) and Roman numerals to numbers and back.",
     "catchphrase": "Same value, every representation.",
-    "intro": "Free online converters for developers: Unix timestamps to dates, binary to decimal and hex (or any base up to 36), Roman numerals to integers and back, and coordinate degrees to meters — all calculated instantly in your browser.",
+    "intro": "Free online converters for developers: Unix timestamps to dates, binary to decimal and hex (or any base up to 36), and Roman numerals to integers and back — all calculated instantly in your browser. Coordinate conversions live under GIS & Maps.",
     "keywords": [
       "online converters",
       "epoch converter",
       "number base converter",
       "roman numeral converter",
-      "binary to decimal",
-      "degrees to meters"
+      "binary to decimal"
     ],
-    "toolKeys": ["epoch", "base", "roman", "deg2m"]
+    "toolKeys": ["epoch", "base", "roman"]
   },
   "text": {
     "path": "/text",
@@ -1127,6 +1127,71 @@
       {
         "q": "Why is some information missing?",
         "a": "Some details, such as memory, network type or high-precision browser versions, are only exposed by certain browsers, mainly Chromium-based ones."
+      }
+    ]
+  },
+  "gis": {
+    "path": "/gis",
+    "title": "GIS Tools Online – GeoJSON Editor & Map",
+    "h1": "GIS & Maps",
+    "description": "Free browser-based GIS tools: edit and draw GeoJSON on an OpenStreetMap map, open GeoParquet files, and convert coordinate degrees to meters.",
+    "catchphrase": "Maps and geodata, right in your browser.",
+    "intro": "Free GIS tools online — browser GIS with no install: a GeoJSON editor and online map editor on OpenStreetMap where you can draw polygons, lines and points, a GeoParquet viewer that opens .parquet files locally, and a degrees to meters converter for coordinate precision. No desktop GIS software or upload needed.",
+    "keywords": [
+      "gis tools online",
+      "geojson editor",
+      "geoparquet viewer",
+      "degrees to meters",
+      "online map editor",
+      "browser gis"
+    ],
+    "toolKeys": ["geojson", "deg2m"]
+  },
+  "geojson": {
+    "path": "/gis/geojson",
+    "title": "GeoJSON Editor & Viewer – Draw on a Map",
+    "h1": "GeoJSON Editor & Viewer",
+    "description": "Edit and view GeoJSON on an OpenStreetMap map. Draw points, lines and polygons, validate GeoJSON, and import .geojson or GeoParquet files — all in your browser.",
+    "catchphrase": "Draw it, paste it, see it on the map.",
+    "intro": "This GeoJSON editor lets you edit GeoJSON online side by side with an OpenStreetMap map — a GeoJSON map online, GeoJSON viewer and GeoJSON validator in one. Paste or import GeoJSON and it is validated and drawn instantly. Draw polygon on map, add lines and points to create GeoJSON from scratch, edit vertices and drag shapes, or open a GeoParquet file (a GeoParquet viewer in the browser) and export everything as a .geojson file. Your data never leaves your device.",
+    "keywords": [
+      "geojson editor",
+      "geojson viewer",
+      "geojson validator",
+      "draw polygon on map",
+      "create geojson",
+      "geoparquet viewer",
+      "geojson map online",
+      "edit geojson online"
+    ],
+    "features": [
+      "Side-by-side JSON editor (30%) and OpenStreetMap map (70%)",
+      "Draw points, lines, polygons and rectangles; edit vertices, drag, cut and delete",
+      "GeoJSON validation: structure, closed rings, coordinate ranges, with line and column for syntax errors",
+      "Import .geojson / .json and GeoParquet (WKB and native GeoArrow encodings, Snappy/Zstd/Gzip)",
+      "Properties popups, simplestyle colors, dark map tiles, download as .geojson"
+    ],
+    "howTo": [
+      "Paste GeoJSON, import a .geojson or .parquet file, or start drawing on the map.",
+      "Edit the JSON on the left or the shapes on the map — both stay in sync.",
+      "Download the result as a .geojson file or copy it."
+    ],
+    "faqs": [
+      {
+        "q": "How do I create GeoJSON by drawing on a map?",
+        "a": "Use the drawing toolbar on the map to add points, lines, polygons or rectangles. Each shape is added to the GeoJSON on the left as a Feature, ready to copy or download."
+      },
+      {
+        "q": "How do I view a GeoParquet file?",
+        "a": "Click Import (or drag the file onto the editor) and choose a .parquet file. The GeoParquet geometry column — WKB or native GeoArrow — is converted to GeoJSON and shown on the map; other columns become feature properties."
+      },
+      {
+        "q": "Why does my GeoJSON appear in the wrong place?",
+        "a": "GeoJSON coordinates are [longitude, latitude] in WGS 84. Swapped coordinates or projected coordinates (such as meters in EPSG:3857) put features in the wrong place; the validator warns when values are outside the valid range."
+      },
+      {
+        "q": "Is my data uploaded?",
+        "a": "No. Files are read and converted in your browser. Only the map background tiles are loaded from OpenStreetMap."
       }
     ]
   },

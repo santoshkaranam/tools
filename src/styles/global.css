@@ -123,3 +123,63 @@
     @apply list-disc space-y-1 pl-5;
   }
 }
+
+/* ---- GeoJSON editor map (Leaflet) ---- */
+.geo-map {
+  background: rgb(var(--raised));
+}
+/* Dark basemap: invert OSM tiles and rotate hue back so water stays blue. */
+.geo-map-dark .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.95) saturate(0.6);
+}
+.geo-map .leaflet-popup-content-wrapper,
+.geo-map .leaflet-popup-tip {
+  background: rgb(var(--surface));
+  color: rgb(var(--fg));
+}
+.geo-popup table {
+  margin-top: 0.4rem;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.geo-popup th,
+.geo-popup td {
+  padding: 2px 6px;
+  border-top: 1px solid rgb(var(--line));
+  text-align: left;
+  vertical-align: top;
+  max-width: 14rem;
+  overflow-wrap: anywhere;
+}
+.geo-popup th {
+  color: rgb(var(--muted));
+  font-weight: 600;
+}
+.geo-coords {
+  background: rgb(var(--surface) / 0.85);
+  color: rgb(var(--fg));
+  font: 12px var(--font-mono), monospace;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgb(var(--line));
+}
+.geo-map .leaflet-bar a,
+.geo-map .leaflet-pm-toolbar .button-container a {
+  background-color: rgb(var(--surface));
+  border-color: rgb(var(--line));
+}
+.dark .geo-map .leaflet-bar a,
+.dark .geo-map .leaflet-pm-toolbar .control-icon {
+  filter: invert(0.85);
+}
+.dark .geo-map .leaflet-bar a {
+  filter: none;
+  color: rgb(var(--fg));
+}
+.geo-map .leaflet-control-attribution {
+  background: rgb(var(--surface) / 0.8);
+  color: rgb(var(--muted));
+}
+.geo-map .leaflet-control-attribution a {
+  color: rgb(var(--neon-cyan));
+}

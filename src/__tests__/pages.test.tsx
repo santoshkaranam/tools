@@ -25,7 +25,7 @@ jest.mock('next/head', () => ({
 describe('landing page', () => {
   it('lists every tool with its short path', () => {
     render(<Index />);
-    ['/url', '/base64', '/jwt', '/json', '/epoch', '/deg2m', '/count', '/color', '/uuid'].forEach((p) => {
+    ['/url', '/base64', '/jwt', '/json', '/epoch', '/gis/deg2m', '/gis/geojson', '/count', '/color', '/uuid'].forEach((p) => {
       expect(screen.getAllByText(p).length).toBeGreaterThan(0);
     });
   });

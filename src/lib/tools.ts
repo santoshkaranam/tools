@@ -28,7 +28,8 @@ export type ToolId =
   | 'case'
   | 'html'
   | 'images'
-  | 'device';
+  | 'device'
+  | 'geojson';
 
 export type GroupId =
   | 'encoders'
@@ -36,6 +37,7 @@ export type GroupId =
   | 'generators'
   | 'converters'
   | 'text'
+  | 'gis'
   | 'utilities';
 
 export type Group = {
@@ -82,6 +84,15 @@ export const GROUPS: Group[] = [
     description:
       'Convert timestamps, number bases, Roman numerals and coordinates.',
     accent: 'yellow',
+  },
+  {
+    id: 'gis',
+    path: '/gis',
+    name: 'GIS & Maps',
+    short: 'GIS',
+    description:
+      'Edit GeoJSON on an OpenStreetMap map, import GeoParquet and convert degrees to meters.',
+    accent: 'lime',
   },
   {
     id: 'text',
@@ -327,10 +338,24 @@ export const TOOLS: Tool[] = [
     glyph: 'XIV',
     demo: '22-roman.gif',
   },
+  // GIS & Maps
+  {
+    id: 'geojson',
+    path: '/gis/geojson',
+    group: 'gis',
+    name: 'GeoJSON Editor & Viewer',
+    short: 'GeoJSON',
+    tagline: 'Draw, edit & view on OpenStreetMap — GeoParquet too',
+    description:
+      'Edit GeoJSON side by side with an OpenStreetMap map, draw points, lines and polygons, and import GeoJSON or GeoParquet files.',
+    accent: 'lime',
+    glyph: 'GEO',
+    demo: '26-geojson.gif',
+  },
   {
     id: 'deg2m',
-    path: '/deg2m',
-    group: 'converters',
+    path: '/gis/deg2m',
+    group: 'gis',
     legacyPath: '/deg2mtrs',
     name: 'Degrees ⇄ Meters',
     short: 'Deg ⇄ m',

@@ -9,14 +9,15 @@ you paste is uploaded. Neon dark mode by default, with a light theme toggle.
 
 ## Tools
 
-21 tools in 6 groups. Each group has a hub page; every tool keeps a short URL.
+22 tools in 7 groups. Each group has a hub page; every tool keeps a short URL.
 
 | Group | Tools |
 | --- | --- |
 | [Encoders & Decoders](https://tools-8jae3n.amplify.app/encoders/) `/encoders` | URL `/url`, Base64 `/base64`, JWT `/jwt`, Escape / Unescape `/escape` |
 | [Formatters & Validators](https://tools-8jae3n.amplify.app/formatters/) `/formatters` | JSON `/json`, YAML `/yaml`, TOML `/toml` — validate and convert between all three |
 | [Generators](https://tools-8jae3n.amplify.app/generators/) `/generators` | UUID `/uuid`, Regex `/regex`, Cron `/cron`, QR code `/qr`, Color `/color` |
-| [Converters](https://tools-8jae3n.amplify.app/converters/) `/converters` | Epoch `/epoch`, Number base `/base`, Roman numerals `/roman`, Degrees ⇄ meters `/deg2m` |
+| [Converters](https://tools-8jae3n.amplify.app/converters/) `/converters` | Epoch `/epoch`, Number base `/base`, Roman numerals `/roman` |
+| [GIS & Maps](https://tools-8jae3n.amplify.app/gis/) `/gis` | GeoJSON editor `/gis/geojson` (Leaflet + OSM, drawing, GeoParquet import), Degrees ⇄ meters `/gis/deg2m` |
 | [Text Tools](https://tools-8jae3n.amplify.app/text/) `/text` | Character counter `/count`, Case converter `/case`, Text → HTML `/html` |
 | [Utilities](https://tools-8jae3n.amplify.app/utilities/) `/utilities` | Bulk image downloader `/images`, Device & browser info `/device` |
 

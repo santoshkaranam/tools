@@ -31,7 +31,11 @@
     "gen-images": "node scripts/gen-images.mjs"
   },
   "dependencies": {
+    "@geoman-io/leaflet-geoman-free": "^2.20.9",
     "@heroicons/react": "^2.2.0",
+    "hyparquet": "^1.35.3",
+    "hyparquet-compressors": "^1.1.5",
+    "leaflet": "^1.9.4",
     "marked": "^18.4.4",
     "next": "^16.5.3",
     "qrcode-generator": "^2.0.4",
@@ -60,7 +64,9 @@
     "@testing-library/cypress": "^9.0.0",
     "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/react": "^16.3.3",
+    "@types/geojson": "^7946.0.16",
     "@types/jest": "^29.5.1",
+    "@types/leaflet": "^1.9.23",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

@@ -21,14 +21,15 @@ const seo = JSON.parse(readFileSync(join(root, 'src', 'data', 'seo.json'), 'utf8
 
 const abs = (path) => `${SITE_URL}${path === '/' ? '/' : `${path.replace(/\/$/, '')}/`}`;
 const PAGES = ['home', 'privacy', 'terms'];
-// Tool entries have no explicit path (it is /<key>); group hubs and the
-// home/legal pages do.
-const tools = Object.entries(seo)
-  .filter(([, s]) => !s.path)
-  .map(([key, s]) => ({ key, path: `/${key}`, ...s }));
+// Group hubs list their tools (toolKeys); everything else except the
+// home/legal pages is a tool. Tools live at /<key> unless they set a path
+// (e.g. /gis/geojson).
 const groups = Object.entries(seo)
-  .filter(([key, s]) => s.path && !PAGES.includes(key))
+  .filter(([, s]) => Array.isArray(s.toolKeys))
   .map(([key, s]) => ({ key, ...s }));
+const tools = Object.entries(seo)
+  .filter(([key, s]) => !PAGES.includes(key) && !Array.isArray(s.toolKeys))
+  .map(([key, s]) => ({ key, ...s, path: s.path ?? `/${key}` }));
 const today = new Date().toISOString().slice(0, 10);
 const xml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 

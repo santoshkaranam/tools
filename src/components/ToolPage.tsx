@@ -22,6 +22,8 @@ type Props = {
   children: ReactNode;
   /** Long-form help shown below the tool. */
   about?: ReactNode;
+  /** Full-width tool area (e.g. editor + map). */
+  wide?: boolean;
 };
 
 export function ToolBadge({
@@ -47,7 +49,7 @@ export function ToolBadge({
   );
 }
 
-export function ToolPage({ id, children, about }: Props) {
+export function ToolPage({ id, children, about, wide }: Props) {
   const tool = getTool(id);
   const seo = pageSeo(id);
   const heading = seo.h1 ?? tool.name;
@@ -130,10 +132,20 @@ export function ToolPage({ id, children, about }: Props) {
           <DemoButton tool={tool} />
         </div>
 
-        <section aria-label="Tool" className="card mt-8 p-4 sm:p-6">
+        {!wide && (
+          <section aria-label="Tool" className="card mt-8 p-4 sm:p-6">
+            {children}
+          </section>
+        )}
+      </div>
+      {wide && (
+        <section
+          aria-label="Tool"
+          className="card mx-auto mt-8 max-w-[110rem] p-3 sm:mx-4 sm:p-4 2xl:mx-auto"
+        >
           {children}
         </section>
-      </div>
+      )}
 
       <DemoSection tool={tool} />
 

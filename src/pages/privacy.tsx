@@ -135,6 +135,29 @@ const Privacy = () => (
       . If you choose <em>Essential only</em>, no AdSense scripts are loaded.
     </p>
 
+    <h2>Map tiles (GeoJSON editor)</h2>
+    <p>
+      The GeoJSON editor shows background maps from{' '}
+      <a
+        href="https://www.openstreetmap.org/copyright"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        OpenStreetMap
+      </a>
+      . Your browser requests map tiles for the area you view directly from
+      OpenStreetMap’s servers, which see your IP address under the{' '}
+      <a
+        href="https://osmfoundation.org/wiki/Privacy_Policy"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        OSMF privacy policy
+      </a>
+      . Your GeoJSON or GeoParquet data is never sent — it is processed only in
+      your browser.
+    </p>
+
     <h2>Hosting</h2>
     <p>
       The site is served as static files by AWS Amplify. Like any web server,

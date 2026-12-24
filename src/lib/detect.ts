@@ -55,6 +55,15 @@ export function detectTools(raw: string): ToolId[] {
   )
     add('images');
   if (/^(Bearer\s+)?eyJ[\w-]*\.[\w-]+\.[\w-]*$/.test(text)) add('jwt');
+  // GeoJSON (before plain JSON): a "type" of FeatureCollection, Feature or a geometry.
+  if (
+    /^\{/.test(text) &&
+    /"type"\s*:\s*"(FeatureCollection|Feature|Point|MultiPoint|LineString|MultiLineString|Polygon|MultiPolygon|GeometryCollection)"/.test(
+      text
+    )
+  ) {
+    add('geojson');
+  }
   if (/^[[{]/.test(text)) add('json');
   if (/^-?\d{9,19}(\.\d+)?$/.test(text)) add('epoch');
   if (/^\d{4}-\d{2}-\d{2}([T ][\d:.]+(Z|[+-]\d{2}:?\d{2})?)?$/.test(text))

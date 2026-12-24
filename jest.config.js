@@ -35,4 +35,15 @@ const customJestConfig = {
     testEnvironment: 'jest-environment-jsdom',
 };
 
-module.exports = createJestConfig(customJestConfig);
+// hyparquet and its compressors ship ES modules only; let Next's SWC
+// transform them (next/jest ignores all of node_modules by default).
+const ESM_PACKAGES = ['hyparquet', 'hyparquet-compressors', 'hysnappy', 'fzstd'];
+
+module.exports = async () => {
+    const config = await createJestConfig(customJestConfig)();
+    config.transformIgnorePatterns = [
+        `/node_modules/(?!(${ESM_PACKAGES.join('|')})/)`,
+        '^.+\\.module\\.(css|sass|scss)$',
+    ];
+    return config;
+};
