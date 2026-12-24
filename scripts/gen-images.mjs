@@ -16,7 +16,7 @@ import { chromium } from 'playwright-core';
 const root = process.cwd();
 const pub = (...p) => join(root, 'public', ...p);
 const seo = JSON.parse(readFileSync(join(root, 'src', 'data', 'seo.json'), 'utf8'));
-const { TOOLS } = await import('../src/lib/tools.ts');
+const { TOOLS, GROUPS } = await import('../src/lib/tools.ts');
 const host = (process.env.NEXT_PUBLIC_SITE_URL || 'https://tools-8jae3n.amplify.app').replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 const ACCENT = {
@@ -106,6 +106,14 @@ const pages = [
     path: t.path,
     accent: ACCENT[t.accent],
     glyph: t.glyph,
+  })),
+  ...GROUPS.map((g) => ({
+    key: g.id,
+    title: seo[g.id].h1,
+    catchphrase: seo[g.id].catchphrase,
+    path: g.path,
+    accent: ACCENT[g.accent],
+    glyph: '',
   })),
 ];
 await page.setViewportSize({ width: 1200, height: 630 });

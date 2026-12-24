@@ -26,7 +26,7 @@ import {
   websiteLd,
 } from '@/lib/seo';
 import type { ToolId } from '@/lib/tools';
-import { ACCENT, getTool, TOOLS } from '@/lib/tools';
+import { ACCENT, getTool, GROUPS, toolsInGroup } from '@/lib/tools';
 import { AppConfig } from '@/utils/AppConfig';
 
 const HOME = pageSeo('home');
@@ -241,59 +241,79 @@ const Index = () => (
       <p className="mt-2 text-center text-muted">
         Short, memorable links — bookmark the ones you use.
       </p>
-      <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {TOOLS.map((t) => {
-          const a = ACCENT[t.accent];
-          return (
-            <li
-              key={t.id}
-              className={`card group relative flex h-full flex-col p-5 transition hover:-translate-y-0.5 ${a.ring}`}
+      {GROUPS.map((g) => (
+        <section key={g.id} aria-labelledby={`group-${g.id}`} className="mt-12">
+          <div className="flex items-baseline justify-between gap-3 border-b border-line/70 pb-2">
+            <h3
+              id={`group-${g.id}`}
+              className={`text-xl font-bold ${ACCENT[g.accent].text}`}
             >
-              <div className="flex items-start justify-between gap-3">
-                <ToolBadge id={t.id} />
-                <span
-                  className={`rounded-md border border-line px-2 py-0.5 font-mono text-xs ${a.text}`}
+              <Link href={g.path} className="hover:underline">
+                {g.name}
+              </Link>
+            </h3>
+            <Link href={g.path} className="text-sm text-muted hover:text-fg">
+              View all {toolsInGroup(g.id).length} →
+            </Link>
+          </div>
+          <p className="mt-2 text-sm text-muted">{g.description}</p>
+          <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {toolsInGroup(g.id).map((t) => {
+              const a = ACCENT[t.accent];
+              return (
+                <li
+                  key={t.id}
+                  className={`card group relative flex h-full flex-col p-5 transition hover:-translate-y-0.5 ${a.ring}`}
                 >
-                  {t.path}
-                </span>
-              </div>
-              <h3 className="mt-4 text-lg font-semibold">
-                {/* Stretched link: the whole card opens the tool. */}
-                <Link
-                  href={t.path}
-                  className="after:absolute after:inset-0 after:rounded-2xl"
-                >
-                  {t.name}
-                </Link>
-              </h3>
-              <p className={`mt-0.5 text-sm font-medium ${a.text}`}>
-                {t.tagline}
-              </p>
-              <p className="mt-2 flex-1 text-sm text-muted">{t.description}</p>
-              <div className="mt-4 flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1 text-sm font-semibold text-fg">
-                  Open tool
-                  <ArrowRightIcon
-                    className="size-4 transition group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </span>
-                <Link
-                  href={`${t.path}/#demo`}
-                  className={`relative z-10 inline-flex items-center gap-1 rounded-lg border border-line px-2.5 py-1 text-xs font-semibold text-muted transition hover:text-fg ${a.ring}`}
-                  aria-label={`Watch the ${t.name} demo`}
-                >
-                  <PlayCircleIcon
-                    className={`size-4 ${a.text}`}
-                    aria-hidden="true"
-                  />
-                  Demo
-                </Link>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+                  <div className="flex items-start justify-between gap-3">
+                    <ToolBadge id={t.id} />
+                    <span
+                      className={`rounded-md border border-line px-2 py-0.5 font-mono text-xs ${a.text}`}
+                    >
+                      {t.path}
+                    </span>
+                  </div>
+                  <h4 className="mt-4 text-lg font-semibold">
+                    {/* Stretched link: the whole card opens the tool. */}
+                    <Link
+                      href={t.path}
+                      className="after:absolute after:inset-0 after:rounded-2xl"
+                    >
+                      {t.name}
+                    </Link>
+                  </h4>
+                  <p className={`mt-0.5 text-sm font-medium ${a.text}`}>
+                    {t.tagline}
+                  </p>
+                  <p className="mt-2 flex-1 text-sm text-muted">
+                    {t.description}
+                  </p>
+                  <div className="mt-4 flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-fg">
+                      Open tool
+                      <ArrowRightIcon
+                        className="size-4 transition group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <Link
+                      href={`${t.path}/#demo`}
+                      className={`relative z-10 inline-flex items-center gap-1 rounded-lg border border-line px-2.5 py-1 text-xs font-semibold text-muted transition hover:text-fg ${a.ring}`}
+                      aria-label={`Watch the ${t.name} demo`}
+                    >
+                      <PlayCircleIcon
+                        className={`size-4 ${a.text}`}
+                        aria-hidden="true"
+                      />
+                      Demo
+                    </Link>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
     </section>
 
     {/* Features */}

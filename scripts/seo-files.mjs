@@ -21,15 +21,21 @@ const seo = JSON.parse(readFileSync(join(root, 'src', 'data', 'seo.json'), 'utf8
 
 const abs = (path) => `${SITE_URL}${path === '/' ? '/' : `${path.replace(/\/$/, '')}/`}`;
 const PAGES = ['home', 'privacy', 'terms'];
+// Tool entries have no explicit path (it is /<key>); group hubs and the
+// home/legal pages do.
 const tools = Object.entries(seo)
-  .filter(([key]) => !PAGES.includes(key))
+  .filter(([, s]) => !s.path)
   .map(([key, s]) => ({ key, path: `/${key}`, ...s }));
+const groups = Object.entries(seo)
+  .filter(([key, s]) => s.path && !PAGES.includes(key))
+  .map(([key, s]) => ({ key, ...s }));
 const today = new Date().toISOString().slice(0, 10);
 const xml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 // --- sitemap.xml -----------------------------------------------------------
 const entries = [
   { path: '/', priority: '1.0', image: 'home', title: seo.home.title },
+  ...groups.map((g) => ({ path: g.path, priority: '0.8', image: g.key, title: g.h1 })),
   ...tools.map((t) => ({ path: t.path, priority: '0.9', image: t.key, title: t.h1 })),
   { path: '/privacy', priority: '0.3' },
   { path: '/terms', priority: '0.3' },
@@ -95,9 +101,18 @@ out(
   'llms.txt',
   `${intro}
 
-## Tools
+## Tools by category
 
-${tools.map(toolLine).join('\n')}
+${groups
+  .map(
+    (g) => `### [${g.h1}](${abs(g.path)})
+
+${tools
+  .filter((t) => (g.toolKeys ?? []).includes(t.key))
+  .map(toolLine)
+  .join('\n')}`
+  )
+  .join('\n\n')}
 
 ## Details
 

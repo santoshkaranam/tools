@@ -200,7 +200,8 @@
       "Pretty-print with 2 spaces, 4 spaces or tabs, or minify",
       "Sort object keys alphabetically",
       "Syntax errors with exact line and column, click to jump to the error",
-      "Size, key count and nesting depth statistics"
+      "Size, key count and nesting depth statistics",
+      "Convert JSON to YAML or TOML (and back)"
     ],
     "howTo": [
       "Paste JSON into the input box.",
@@ -225,7 +226,7 @@
         "a": "No. Standard JSON (RFC 8259) allows neither. Formats such as JSONC or JSON5 do, but JSON.parse rejects them."
       }
     ],
-    "intro": "This JSON formatter, JSON beautifier and JSON validator lets you format JSON online as you type. Use JSON pretty print with 2 or 4 spaces or tabs, JSON minify to compress it to one line, and check it like a JSON lint tool — syntax errors are reported with the exact line and column. The JSON viewer also shows size, key count and nesting depth."
+    "intro": "This JSON formatter, JSON beautifier and JSON validator lets you format JSON online as you type. Use JSON pretty print with 2 or 4 spaces or tabs, JSON minify to compress it to one line, and check it like a JSON lint tool — syntax errors are reported with the exact line and column. The JSON viewer also shows size, key count and nesting depth. It also converts JSON to YAML and JSON to TOML."
   },
   "epoch": {
     "title": "Epoch Converter – Unix Timestamp to Date",
@@ -506,6 +507,626 @@
       {
         "q": "Are my files or URLs uploaded anywhere?",
         "a": "No. Your CSV is read in the browser, and images are fetched directly from their servers to your device — nothing passes through Decode Tools."
+      }
+    ]
+  },
+  "encoders": {
+    "path": "/encoders",
+    "title": "Online Encoder Decoder – URL, Base64, JWT",
+    "h1": "Encoders & Decoders",
+    "description": "Free online encoders and decoders: URL encode/decode, Base64, JWT decoder and string escape/unescape for JSON, JavaScript, C#, SQL and more.",
+    "catchphrase": "Turn gibberish into meaning — and back.",
+    "intro": "A free online encoder decoder toolbox: URL encode decode, Base64 encode decode, a JWT decoder and an escape unescape string tool for JSON, JavaScript, C# and SQL. Encode decode online with no sign-up — every tool runs in your browser, so tokens and secrets never leave your device.",
+    "keywords": [
+      "online encoder decoder",
+      "encode decode online",
+      "url encode decode",
+      "base64 encode decode",
+      "jwt decoder",
+      "escape unescape string"
+    ],
+    "toolKeys": ["url", "base64", "jwt", "escape"]
+  },
+  "formatters": {
+    "path": "/formatters",
+    "title": "JSON Formatter, YAML & TOML Validator",
+    "h1": "Formatters & Validators",
+    "description": "Format, validate and convert structured data online: JSON formatter and validator, YAML validator, TOML validator, and JSON ⇄ YAML ⇄ TOML converters.",
+    "catchphrase": "Valid data, beautifully formatted.",
+    "intro": "Format and validate JSON, YAML and TOML with exact error lines, and convert between them in one click — JSON to YAML, YAML to JSON, TOML to JSON and more. A JSON formatter, YAML validator and TOML validator in one place: the config file validator for Kubernetes manifests, API payloads, Cargo.toml and pyproject.toml.",
+    "keywords": [
+      "json formatter",
+      "yaml validator",
+      "toml validator",
+      "json to yaml",
+      "yaml to json",
+      "config file validator"
+    ],
+    "toolKeys": ["json", "yaml", "toml"]
+  },
+  "generators": {
+    "path": "/generators",
+    "title": "Developer Generators – UUID, Regex, Cron, QR",
+    "h1": "Developer Generators",
+    "description": "Free online generators: UUID/GUID generator, regex generator and tester, cron expression generator, QR code generator and color palette generator.",
+    "catchphrase": "Generate it right the first time.",
+    "intro": "Free online generators for everyday development: a UUID generator for v4 and v7 IDs, a regex generator with a live tester, a cron generator with next run times, a QR code generator with SVG and PNG download, and a color palette generator. These developer generators also validate what you paste in.",
+    "keywords": [
+      "developer generators",
+      "online generators",
+      "uuid generator",
+      "regex generator",
+      "cron generator",
+      "qr code generator",
+      "color palette generator"
+    ],
+    "toolKeys": ["uuid", "regex", "cron", "qr", "color"]
+  },
+  "converters": {
+    "path": "/converters",
+    "title": "Online Converters – Epoch, Base, Roman, Geo",
+    "h1": "Converters",
+    "description": "Free online converters for developers: Unix epoch timestamps, number bases (binary, hex, octal), Roman numerals and degrees to meters.",
+    "catchphrase": "Same value, every representation.",
+    "intro": "Free online converters for developers: Unix timestamps to dates, binary to decimal and hex (or any base up to 36), Roman numerals to integers and back, and coordinate degrees to meters — all calculated instantly in your browser.",
+    "keywords": [
+      "online converters",
+      "epoch converter",
+      "number base converter",
+      "roman numeral converter",
+      "binary to decimal",
+      "degrees to meters"
+    ],
+    "toolKeys": ["epoch", "base", "roman", "deg2m"]
+  },
+  "text": {
+    "path": "/text",
+    "title": "Online Text Tools – Word Counter, Case, HTML",
+    "h1": "Text Tools",
+    "description": "Free online text tools: character and word counter, case converter (upper, lower, title, camelCase, snake_case) and formatted text or Markdown to HTML.",
+    "catchphrase": "Words in, exactly what you need out.",
+    "intro": "Free online text tools for writers and developers: count characters and words, convert uppercase to lowercase (and to title case, camelCase or snake_case), and turn formatted text or Markdown to HTML — clean and ready to publish.",
+    "keywords": [
+      "online text tools",
+      "word counter",
+      "case converter",
+      "text to html",
+      "uppercase to lowercase",
+      "markdown to html"
+    ],
+    "toolKeys": ["count", "case", "html"]
+  },
+  "utilities": {
+    "path": "/utilities",
+    "title": "Web Utilities – Image Downloader, Device Info",
+    "h1": "Utilities",
+    "description": "Free browser utilities: bulk image downloader for URL lists and CSV files, and a device and browser information checker.",
+    "catchphrase": "Handy helpers, no install needed.",
+    "intro": "Practical web utilities that run in your browser: a bulk image downloader for URL lists and CSV files, and a device info page — what is my browser, which OS, GPU and network — that also works as a screen resolution checker for bug reports.",
+    "keywords": [
+      "web utilities",
+      "bulk image downloader",
+      "device info",
+      "what is my browser",
+      "screen resolution checker",
+      "browser information"
+    ],
+    "toolKeys": ["images", "device"]
+  },
+  "yaml": {
+    "title": "YAML Validator & YAML to JSON Converter",
+    "h1": "YAML Validator & Converter",
+    "description": "Validate YAML online with exact error lines and convert YAML to JSON, JSON to YAML or YAML to TOML. Works with Kubernetes, Docker Compose and CI configs.",
+    "catchphrase": "Indentation errors? Found in a blink.",
+    "intro": "This YAML validator lets you validate YAML online and points to the exact line and column of any error — a YAML lint and YAML checker for Kubernetes manifests, Docker Compose files and GitHub Actions workflows. Convert YAML to JSON, JSON to YAML or YAML to TOML, or use it as a YAML formatter with consistent 2- or 4-space indentation.",
+    "keywords": [
+      "yaml validator",
+      "yaml to json",
+      "json to yaml",
+      "yaml lint",
+      "validate yaml online",
+      "yaml formatter",
+      "yaml to toml",
+      "yaml checker"
+    ],
+    "features": [
+      "YAML 1.2 validation with line and column of each error",
+      "Convert YAML ⇄ JSON ⇄ TOML",
+      "Format YAML with 2 or 4 space indentation",
+      "Multi-document YAML (---) supported",
+      "Runs entirely in your browser"
+    ],
+    "howTo": [
+      "Paste YAML (or JSON/TOML) into the input.",
+      "See it validated instantly; fix any reported line.",
+      "Choose the output format and copy the result."
+    ],
+    "faqs": [
+      {
+        "q": "How do I validate YAML?",
+        "a": "Paste the YAML into the input box. It is parsed as you type and any error is shown with its line and column, such as a bad indentation or a missing colon."
+      },
+      {
+        "q": "How do I convert YAML to JSON?",
+        "a": "Paste YAML and select JSON as the output format. Comments are dropped because JSON has no comments; everything else is converted."
+      },
+      {
+        "q": "Why does my YAML fail with a bad indentation error?",
+        "a": "YAML uses spaces for nesting and does not allow tabs. Items of the same list or map must start at the same column."
+      },
+      {
+        "q": "Is JSON valid YAML?",
+        "a": "Yes. YAML 1.2 is a superset of JSON, so any valid JSON document is also valid YAML."
+      }
+    ]
+  },
+  "toml": {
+    "title": "TOML Validator & TOML to JSON Converter",
+    "h1": "TOML Validator & Converter",
+    "description": "Validate TOML 1.0 online and convert TOML to JSON, JSON to TOML or TOML to YAML. Check Cargo.toml, pyproject.toml and other config files instantly.",
+    "catchphrase": "Cargo.toml and pyproject.toml, checked.",
+    "intro": "This TOML validator is a TOML parser online that shows the exact line and column of any error — use it as a Cargo.toml validator, pyproject.toml validator or for Hugo and Netlify config. Convert TOML to JSON, JSON to TOML and TOML to YAML, or use it as a TOML formatter to normalise spacing.",
+    "keywords": [
+      "toml validator",
+      "toml to json",
+      "json to toml",
+      "toml parser online",
+      "toml formatter",
+      "toml to yaml",
+      "cargo.toml validator",
+      "pyproject.toml validator"
+    ],
+    "features": [
+      "TOML 1.0 validation with error line and column",
+      "Convert TOML ⇄ JSON ⇄ YAML",
+      "Dates, inline tables and arrays of tables supported",
+      "Clear message when JSON cannot be TOML (e.g. null values)",
+      "Runs entirely in your browser"
+    ],
+    "howTo": [
+      "Paste TOML (or JSON/YAML) into the input.",
+      "Check the validation result.",
+      "Pick the output format and copy it."
+    ],
+    "faqs": [
+      {
+        "q": "How do I convert TOML to JSON?",
+        "a": "Paste the TOML and choose JSON as the output. Tables become objects, arrays of tables become arrays and dates become ISO 8601 strings."
+      },
+      {
+        "q": "Why can’t my JSON be converted to TOML?",
+        "a": "TOML has no null value and its root must be a table (object). Remove nulls or wrap top-level arrays in an object."
+      },
+      {
+        "q": "Which TOML version is supported?",
+        "a": "TOML 1.0.0, the version used by Cargo, Poetry/pyproject, Hugo and most modern tools."
+      },
+      {
+        "q": "Can I validate Cargo.toml or pyproject.toml?",
+        "a": "Yes. This checks TOML syntax; it does not check tool-specific keys."
+      }
+    ]
+  },
+  "regex": {
+    "title": "Regex Generator & Tester – Validate Online",
+    "h1": "Regex Generator & Tester",
+    "description": "Generate regular expressions from common patterns, test them live with highlighted matches and groups, validate syntax and get code for JS, Python and C#.",
+    "catchphrase": "Regex without the guesswork.",
+    "intro": "Test regex online with this regex tester and regular expression generator. Start from a library of tested patterns — a regex for email, URLs, IP addresses, dates and more — and every match and capture group is highlighted live. It is also a regex validator that explains syntax errors, a regex explainer that describes each token, a mini regex cheat sheet, and a code generator for JavaScript, Python, C#, Java and Go.",
+    "keywords": [
+      "regex generator",
+      "regex tester",
+      "regex validator",
+      "test regex online",
+      "regular expression generator",
+      "regex explainer",
+      "regex for email",
+      "regex cheat sheet"
+    ],
+    "features": [
+      "Library of common regex patterns (email, URL, IPv4/6, dates, UUID, hex color…)",
+      "Live tester with highlighted matches and capture groups",
+      "Syntax validation with clear error messages",
+      "Token-by-token explanation",
+      "Replace preview and code snippets for JS, Python, C#, Java, Go"
+    ],
+    "howTo": [
+      "Pick a pattern from the library or type your own.",
+      "Paste test text — matches are highlighted as you type.",
+      "Copy the pattern or the generated code for your language."
+    ],
+    "faqs": [
+      {
+        "q": "How do I test a regex online?",
+        "a": "Type the pattern and flags, paste your test text, and every match is highlighted with its capture groups listed below. Invalid patterns show the exact syntax error."
+      },
+      {
+        "q": "What regex flavour is used?",
+        "a": "JavaScript (ECMAScript) regular expressions, which are very close to PCRE, Python and .NET for common patterns. Lookbehind and named groups are supported."
+      },
+      {
+        "q": "What do the g, i, m, s, u flags mean?",
+        "a": "g finds all matches, i ignores case, m makes ^ and $ match at line breaks, s lets . match newlines and u enables full Unicode."
+      },
+      {
+        "q": "Is there a perfect email regex?",
+        "a": "No regex fully validates email per RFC 5322. The library pattern covers real-world addresses; confirm by sending a verification email."
+      }
+    ]
+  },
+  "cron": {
+    "title": "Cron Expression Generator & Validator",
+    "h1": "Cron Expression Generator",
+    "description": "Build cron expressions visually, validate any crontab schedule, read it in plain English and see the next run times. Supports */5, ranges, lists and @daily.",
+    "catchphrase": "Schedules you can actually read.",
+    "intro": "This cron expression generator (cron generator) builds a cron schedule from simple choices, and the cron validator checks any expression you paste. Every cron expression explained in plain English, and the cron next run time is listed 10 times ahead in your time zone or UTC — try the every 5 minutes cron preset. Use it as a crontab generator for Linux, Kubernetes CronJobs, GitHub Actions or cloud schedulers.",
+    "keywords": [
+      "cron expression generator",
+      "cron generator",
+      "cron validator",
+      "crontab generator",
+      "cron expression explained",
+      "cron schedule",
+      "every 5 minutes cron",
+      "cron next run time"
+    ],
+    "features": [
+      "Visual builder for minute, hour, day, month and weekday",
+      "Validation with field-level error messages",
+      "Plain-English description of any expression",
+      "Next 10 run times in local time or UTC",
+      "Presets and @hourly / @daily / @weekly macros"
+    ],
+    "howTo": [
+      "Choose a preset or set each field in the builder.",
+      "Or paste an existing expression to validate it.",
+      "Read the description and next run times, then copy."
+    ],
+    "faqs": [
+      {
+        "q": "What is a cron expression?",
+        "a": "Five space-separated fields — minute, hour, day of month, month and day of week — that define when a job runs. For example 0 9 * * 1-5 runs at 09:00 on weekdays."
+      },
+      {
+        "q": "How do I run a cron job every 5 minutes?",
+        "a": "Use */5 * * * *. The */5 step means every 5th minute starting at minute 0."
+      },
+      {
+        "q": "What happens when both day of month and day of week are set?",
+        "a": "Standard cron runs the job when either matches. For example 0 0 1 * 1 runs on the 1st of the month and on every Monday."
+      },
+      {
+        "q": "Does this support seconds or Quartz syntax?",
+        "a": "It validates standard 5-field Unix cron plus @macros, used by crontab, Kubernetes and GitHub Actions. Quartz expressions with seconds and ? are not supported."
+      }
+    ]
+  },
+  "qr": {
+    "title": "QR Code Generator – Free SVG & PNG Download",
+    "h1": "QR Code Generator",
+    "description": "Create free QR codes for text, URLs, Wi-Fi, email, phone or contact cards. Customise colors and error correction, and download SVG or PNG — no sign-up.",
+    "catchphrase": "Scan-ready in a second. Free forever.",
+    "intro": "This free QR code generator turns any text or link into a QR code — URL to QR code in one paste — and also makes a WiFi QR code, vCard QR code, email, phone and SMS codes. Choose colors, size and error correction, then download the QR code SVG for print or a QR code PNG download for the web. Make a QR code without sign up, watermark or expiry, running entirely in your browser.",
+    "keywords": [
+      "qr code generator",
+      "free qr code generator",
+      "qr code svg",
+      "qr code png download",
+      "wifi qr code",
+      "vcard qr code",
+      "url to qr code",
+      "qr code without sign up"
+    ],
+    "features": [
+      "QR codes for text, URL, Wi-Fi, email, phone, SMS and vCard",
+      "Download as SVG or high-resolution PNG",
+      "Custom foreground/background colors, size and margin",
+      "Error correction levels L, M, Q and H",
+      "No watermark, no tracking link, no expiry"
+    ],
+    "howTo": [
+      "Choose the content type and enter your text or details.",
+      "Adjust colors, size and error correction.",
+      "Download the QR code as SVG or PNG."
+    ],
+    "faqs": [
+      {
+        "q": "Are these QR codes free and permanent?",
+        "a": "Yes. The QR code contains your data directly — no redirect service — so it never expires and works offline."
+      },
+      {
+        "q": "Should I download SVG or PNG?",
+        "a": "SVG is vector and scales to any size without blurring, ideal for print. PNG is best for websites, documents and chat apps."
+      },
+      {
+        "q": "What error correction level should I use?",
+        "a": "M (15%) is a good default. Use H (30%) if the code may be damaged or partly covered, for example by a logo."
+      },
+      {
+        "q": "How do I make a Wi-Fi QR code?",
+        "a": "Choose Wi-Fi, enter the network name, password and security type. Scanning the code joins the network without typing the password."
+      }
+    ]
+  },
+  "escape": {
+    "title": "Escape / Unescape String – JSON, JS, C#, SQL",
+    "h1": "String Escape & Unescape",
+    "description": "Escape or unescape quotes, backslashes and newlines for JSON, JavaScript, C#, Java, Python, SQL, CSV, shell, HTML and regex strings, right in your browser.",
+    "catchphrase": "Quotes and backslashes, handled.",
+    "intro": "This string escape online tool adds backslashes before quotes and special characters — JSON escape, JavaScript, C#, Java and Python strings — and the unescape string mode turns \\n, \\t, \\\" and \\u sequences back into text, for example to unescape JSON string values copied from logs. It can also escape special characters for SQL (doubled quotes), CSV fields, shell arguments, HTML entities and regex metacharacters.",
+    "keywords": [
+      "escape string",
+      "unescape string",
+      "json escape",
+      "string escape online",
+      "escape quotes",
+      "backslash escape",
+      "unescape json string",
+      "escape special characters"
+    ],
+    "features": [
+      "Escape and unescape for JSON, JavaScript, C#, Java and Python strings",
+      "SQL single-quote doubling, CSV quoting, shell single-quoting",
+      "HTML/XML entity encoding and regex metacharacter escaping",
+      "Unicode \\uXXXX escapes and surrogate pairs",
+      "Swap to reverse the conversion"
+    ],
+    "howTo": [
+      "Choose the target language or format.",
+      "Pick Escape or Unescape and paste your text.",
+      "Copy the result into your code."
+    ],
+    "faqs": [
+      {
+        "q": "How do I escape quotes in a JSON string?",
+        "a": "Put a backslash before each double quote (\\\") and backslash (\\\\), and write newlines as \\n. Choose JSON and Escape to do it automatically."
+      },
+      {
+        "q": "How do I escape a single quote in SQL?",
+        "a": "Double it: O’Reilly becomes ’O’’Reilly’. The SQL mode does this for you; prefer parameterised queries in code."
+      },
+      {
+        "q": "How do I unescape a string with \\n and \\u characters?",
+        "a": "Choose Unescape. Sequences such as \\n, \\t, \\\" and \\u00e9 are turned back into the real characters."
+      },
+      {
+        "q": "What is the difference between C# and verbatim strings?",
+        "a": "Regular C# strings use backslash escapes. Verbatim @\"...\" strings only escape a double quote by doubling it."
+      }
+    ]
+  },
+  "base": {
+    "title": "Number Base Converter – Binary, Hex, Decimal",
+    "h1": "Number Base Converter",
+    "description": "Convert numbers between binary, octal, decimal and hexadecimal, or any base from 2 to 36. Big numbers, negative values and two’s complement supported.",
+    "catchphrase": "Binary, hex or base 36 — all at once.",
+    "intro": "This number base converter turns any number into binary, octal, decimal and hexadecimal at once — a binary converter, octal converter and hex converter in one: binary to decimal, decimal to binary, hex to decimal and decimal to hex. Pick any base from 2 to 36, convert arbitrarily large integers, and see the two’s complement for 8, 16, 32 and 64-bit values.",
+    "keywords": [
+      "number base converter",
+      "binary to decimal",
+      "decimal to binary",
+      "hex to decimal",
+      "decimal to hex",
+      "base converter",
+      "binary converter",
+      "octal converter"
+    ],
+    "features": [
+      "Binary, octal, decimal and hexadecimal shown together",
+      "Any base from 2 to 36 for input and output",
+      "Arbitrary-precision integers (BigInt)",
+      "Two’s complement for 8/16/32/64 bits",
+      "Accepts 0x, 0b and 0o prefixes, spaces and underscores"
+    ],
+    "howTo": [
+      "Type a number and choose its base (or use a 0x/0b/0o prefix).",
+      "Read it in binary, octal, decimal, hex and your custom base.",
+      "Copy any representation."
+    ],
+    "faqs": [
+      {
+        "q": "How do I convert binary to decimal?",
+        "a": "Multiply each bit by 2 raised to its position and add them up: 1011 = 8 + 0 + 2 + 1 = 11. Type the binary number with base 2 selected to convert instantly."
+      },
+      {
+        "q": "How do I convert decimal to hexadecimal?",
+        "a": "Divide by 16 repeatedly and read the remainders backwards, using A–F for 10–15. 255 becomes FF."
+      },
+      {
+        "q": "What is two’s complement?",
+        "a": "The standard way computers store negative integers: invert the bits of the positive value and add 1. −1 in 8 bits is 11111111."
+      },
+      {
+        "q": "What is the largest number supported?",
+        "a": "There is no practical limit — numbers are handled as arbitrary-precision integers."
+      }
+    ]
+  },
+  "roman": {
+    "title": "Roman Numeral Converter – Roman to Number",
+    "h1": "Roman Numeral Converter",
+    "description": "Convert Roman numerals to numbers and numbers to Roman numerals (1–3,999,999). Validates numerals and shows a step-by-step breakdown of every symbol.",
+    "catchphrase": "MMXXVI? That’s 2026.",
+    "intro": "This Roman numeral converter changes Roman numerals to numbers and number to Roman numerals instantly — Roman to integer and integer to Roman. As a Roman numeral translator it validates input (rejecting forms like IIII or VX), explains each symbol step by step, and includes a Roman numerals chart. Convert a Roman numeral date, clock faces or book chapters, with overline notation up to 3,999,999.",
+    "keywords": [
+      "roman numeral converter",
+      "roman numerals to numbers",
+      "number to roman numerals",
+      "roman numeral translator",
+      "roman to integer",
+      "integer to roman",
+      "roman numerals chart",
+      "roman numeral date"
+    ],
+    "features": [
+      "Roman ⇄ number in both directions",
+      "Strict validation of standard (subtractive) notation",
+      "Step-by-step symbol breakdown",
+      "Overline (vinculum) for numbers up to 3,999,999",
+      "Quick reference chart"
+    ],
+    "howTo": [
+      "Type a Roman numeral or a number.",
+      "The conversion appears instantly with a breakdown.",
+      "Copy the result."
+    ],
+    "faqs": [
+      {
+        "q": "How do Roman numerals work?",
+        "a": "Symbols I=1, V=5, X=10, L=50, C=100, D=500, M=1000 are added left to right; a smaller symbol before a larger one is subtracted (IV = 4, XC = 90)."
+      },
+      {
+        "q": "What is the largest Roman numeral?",
+        "a": "MMMCMXCIX (3999) with standard symbols. A line over a numeral multiplies it by 1,000, extending the range to 3,999,999."
+      },
+      {
+        "q": "Is IIII a valid Roman numeral?",
+        "a": "Not in standard notation — 4 is written IV. IIII appears on some clock faces as a tradition."
+      },
+      {
+        "q": "How do I write 2026 in Roman numerals?",
+        "a": "MMXXVI: MM = 2000, XX = 20, VI = 6."
+      }
+    ]
+  },
+  "case": {
+    "title": "Case Converter – Upper, Lower, camelCase",
+    "h1": "Case Converter",
+    "description": "Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case or CONSTANT_CASE — every case at once.",
+    "catchphrase": "Every case, one paste.",
+    "intro": "This case converter changes uppercase to lowercase and lowercase to uppercase in one click — convert to uppercase, lowercase, Title Case or Sentence case. It is also a title case converter, camelCase converter (and PascalCase), snake case converter, kebab-case and CONSTANT_CASE tool. Paste once and see every case side by side — handy for headlines, variable names, URLs and text typed with Caps Lock on.",
+    "keywords": [
+      "case converter",
+      "uppercase to lowercase",
+      "lowercase to uppercase",
+      "title case converter",
+      "camelcase converter",
+      "snake case converter",
+      "sentence case",
+      "convert to uppercase"
+    ],
+    "features": [
+      "UPPERCASE, lowercase, Title Case and Sentence case",
+      "camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, dot.case",
+      "iNVERT and aLtErNaTiNg case",
+      "Unicode-aware (accents, ß, Greek, Cyrillic)",
+      "Every result shown at once with copy buttons"
+    ],
+    "howTo": [
+      "Paste or type your text.",
+      "Every case appears instantly below.",
+      "Copy the one you need."
+    ],
+    "faqs": [
+      {
+        "q": "How do I convert uppercase to lowercase?",
+        "a": "Paste the text and copy the lowercase result. Every other case is shown at the same time."
+      },
+      {
+        "q": "What is the difference between camelCase and PascalCase?",
+        "a": "camelCase starts with a lowercase letter (myVariableName); PascalCase capitalises every word (MyVariableName). Both remove spaces."
+      },
+      {
+        "q": "When should I use snake_case or kebab-case?",
+        "a": "snake_case is common for Python variables and database columns; kebab-case for URLs, CSS classes and file names."
+      },
+      {
+        "q": "Does title case capitalise small words?",
+        "a": "Small words such as a, an, the, of, and, in are kept lowercase unless they start the title, following common style guides."
+      }
+    ]
+  },
+  "html": {
+    "title": "Text to HTML Converter – Word & Markdown",
+    "h1": "Text to HTML Converter",
+    "description": "Convert formatted text from Word or Google Docs, Markdown or plain text into clean, semantic HTML. Strips messy styles; keeps headings, lists, links, tables.",
+    "catchphrase": "Messy paste in, clean HTML out.",
+    "intro": "This text to HTML converter lets you convert text to HTML code cleanly. Paste to HTML from Word (Word to HTML), Google Docs (Google Docs to HTML) or a web page: the rich text to HTML cleaner strips inline styles and Office markup while keeping headings, bold, italics, lists, links and tables. It also converts Markdown to HTML and plain text to HTML paragraphs, with a live preview and sanitised output.",
+    "keywords": [
+      "text to html",
+      "convert text to html",
+      "rich text to html",
+      "word to html",
+      "markdown to html",
+      "html converter",
+      "paste to html",
+      "google docs to html"
+    ],
+    "features": [
+      "Rich text from Word, Google Docs and web pages to clean HTML",
+      "Markdown to HTML (GitHub-flavoured)",
+      "Plain text to HTML paragraphs and line breaks",
+      "Removes styles, classes, spans and Office markup; output is sanitised",
+      "Live preview and copy-ready, formatted HTML"
+    ],
+    "howTo": [
+      "Choose Rich text, Markdown or Plain text.",
+      "Paste your content.",
+      "Copy the clean HTML or check the preview."
+    ],
+    "faqs": [
+      {
+        "q": "How do I convert a Word document to HTML?",
+        "a": "Copy the text in Word, paste it into the Rich text box and copy the generated HTML. Styles, fonts and Office-specific markup are removed; structure is kept."
+      },
+      {
+        "q": "Is the HTML safe to put on my website?",
+        "a": "Output is sanitised: scripts, event handlers, iframes and javascript: links are removed, and only semantic tags and safe attributes remain."
+      },
+      {
+        "q": "Can I convert Markdown to HTML?",
+        "a": "Yes. Choose Markdown — headings, lists, code blocks, tables and links are converted using GitHub-flavoured Markdown."
+      },
+      {
+        "q": "How do I convert plain text to HTML?",
+        "a": "Choose Plain text. Blank lines become paragraphs, single line breaks become <br>, and special characters are escaped."
+      }
+    ]
+  },
+  "device": {
+    "title": "Device Info – What Is My Browser & Screen?",
+    "h1": "Device & Browser Information",
+    "description": "See your browser, OS, screen resolution, viewport, GPU, CPU cores, memory, language, time zone, network and supported features — all detected locally.",
+    "catchphrase": "Everything your browser says about you.",
+    "intro": "What is my browser? This device info page detects your browser and version (a quick browser version check), operating system, device type, my screen resolution and viewport size, pixel ratio, GPU, CPU cores and memory, language and time zone, network type and supported features. Handy for bug reports and support tickets — copy everything as text or JSON. Nothing is sent anywhere.",
+    "keywords": [
+      "device info",
+      "what is my browser",
+      "browser information",
+      "my screen resolution",
+      "what is my user agent",
+      "device information",
+      "browser version check",
+      "viewport size"
+    ],
+    "features": [
+      "Browser, version, engine, operating system and device type",
+      "Screen resolution, viewport, pixel ratio, color depth and orientation",
+      "GPU (WebGL renderer), CPU cores, memory and touch support",
+      "Language, time zone, network type and online status",
+      "Copy everything as text or JSON for bug reports"
+    ],
+    "howTo": [
+      "Open the page — details are detected instantly.",
+      "Resize the window to see the viewport update live.",
+      "Copy the report and paste it into a bug report."
+    ],
+    "faqs": [
+      {
+        "q": "What is my user agent?",
+        "a": "The user agent is the identification string your browser sends to websites. It is shown at the top of the page, along with the browser and OS it describes."
+      },
+      {
+        "q": "What is the difference between screen resolution and viewport?",
+        "a": "Screen resolution is the size of your display; the viewport is the visible area of the web page inside the browser window. Both are in CSS pixels."
+      },
+      {
+        "q": "Is my information sent anywhere?",
+        "a": "No. Everything is read by JavaScript in your browser and displayed locally. Nothing is stored or transmitted."
+      },
+      {
+        "q": "Why is some information missing?",
+        "a": "Some details, such as memory, network type or high-precision browser versions, are only exposed by certain browsers, mainly Chromium-based ones."
       }
     ]
   },

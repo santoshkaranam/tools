@@ -15,7 +15,7 @@ import {
   webAppLd,
 } from '@/lib/seo';
 import type { ToolId } from '@/lib/tools';
-import { ACCENT, getTool, TOOLS } from '@/lib/tools';
+import { ACCENT, getGroup, getTool, GROUPS, TOOLS } from '@/lib/tools';
 
 type Props = {
   id: ToolId;
@@ -51,15 +51,16 @@ export function ToolPage({ id, children, about }: Props) {
   const tool = getTool(id);
   const seo = pageSeo(id);
   const heading = seo.h1 ?? tool.name;
-  const others = TOOLS.filter((t) => t.id !== id);
+  const others = TOOLS.filter((t) => t.group === tool.group && t.id !== id);
+  const group = getGroup(tool.group);
   const crumbs = [
     { name: 'Home', path: '/' },
-    { name: 'Tools', path: '/#tools' },
+    { name: group.name, path: group.path },
     { name: heading, path: tool.path },
   ];
   const jsonLd = graph(
     webAppLd(id),
-    breadcrumbLd([crumbs[0]!, crumbs[2]!]),
+    breadcrumbLd(crumbs),
     ...(seo.faqs?.length ? [faqLd(seo.faqs)] : []),
     ...(seo.howTo?.length
       ? [howToLd(`How to use the ${heading}`, seo.howTo)]
@@ -200,7 +201,7 @@ export function ToolPage({ id, children, about }: Props) {
           aria-label="Other tools"
           className={about ? '' : 'lg:col-span-2'}
         >
-          <h2 className="label">More tools</h2>
+          <h2 className="label">More {group.name.toLowerCase()}</h2>
           <ul className="mt-3 grid gap-2">
             {others.map((t) => (
               <li key={t.id}>
@@ -219,6 +220,16 @@ export function ToolPage({ id, children, about }: Props) {
                       {t.path}
                     </span>
                   </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <h2 className="label mt-6">Other categories</h2>
+          <ul className="mt-3 grid gap-1 text-sm">
+            {GROUPS.filter((g) => g.id !== tool.group).map((g) => (
+              <li key={g.id}>
+                <Link href={g.path} className="text-muted hover:text-neon-cyan">
+                  {g.name} →
                 </Link>
               </li>
             ))}

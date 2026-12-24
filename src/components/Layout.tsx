@@ -14,60 +14,57 @@ import { CookieConsent } from '@/components/CookieConsent';
 import { Logo } from '@/components/Logo';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { resetConsent } from '@/lib/consent';
-import { ACCENT, TOOLS } from '@/lib/tools';
+import type { Group, GroupId } from '@/lib/tools';
+import { ACCENT, GROUPS, toolsInGroup } from '@/lib/tools';
 import { AppConfig } from '@/utils/AppConfig';
 
 const isActive = (pathname: string, href: string) =>
   pathname.replace(/\/$/, '') === href;
 
-/** Desktop "Tools" dropdown for widths where the inline list doesn't fit. */
-function ToolsMenu({ pathname }: { pathname: string }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+const inGroup = (pathname: string, g: Group) =>
+  isActive(pathname, g.path) ||
+  toolsInGroup(g.id).some((t) => isActive(pathname, t.path));
 
-  useEffect(() => {
-    if (!open) return undefined;
-    const onDown = (e: MouseEvent) => {
-      if (!ref.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    document.addEventListener('mousedown', onDown);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mousedown', onDown);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [open]);
-
-  useEffect(() => setOpen(false), [pathname]);
-
-  const current = TOOLS.find((t) => isActive(pathname, t.path));
-
+/** One top-level group with a dropdown of its tools (desktop). */
+function GroupMenu({
+  group,
+  pathname,
+  open,
+  onToggle,
+}: {
+  group: Group;
+  pathname: string;
+  open: boolean;
+  onToggle: (id: GroupId | null) => void;
+}) {
+  const tools = toolsInGroup(group.id);
+  const active = inGroup(pathname, group);
+  const menuId = `menu-${group.id}`;
   return (
-    <div ref={ref} className="relative ml-4 hidden lg:block xl:hidden">
+    <li className="relative">
       <button
         type="button"
         aria-expanded={open}
-        aria-controls="tools-menu"
-        onClick={() => setOpen((o) => !o)}
-        className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition hover:bg-raised ${
-          current ? 'text-neon-cyan' : 'text-muted hover:text-fg'
+        aria-controls={menuId}
+        onClick={() => onToggle(open ? null : group.id)}
+        className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-medium transition hover:bg-raised xl:px-3 ${
+          active ? 'text-neon-cyan' : 'text-muted hover:text-fg'
         }`}
-        data-testid="tools-menu-button"
+        data-testid={`group-menu-${group.id}`}
       >
-        {current ? current.short : 'Tools'}
+        {group.short}
         <ChevronDownIcon
-          className={`size-4 transition ${open ? 'rotate-180' : ''}`}
+          className={`size-3.5 transition ${open ? 'rotate-180' : ''}`}
           aria-hidden="true"
         />
       </button>
       {open && (
         <div
-          id="tools-menu"
-          className="absolute left-0 top-full mt-2 w-[34rem] animate-fade-up rounded-2xl border border-line bg-surface p-2 shadow-2xl"
+          id={menuId}
+          className="absolute left-0 top-full mt-2 w-80 animate-fade-up rounded-2xl border border-line bg-surface p-2 shadow-2xl"
         >
-          <ul className="grid grid-cols-2 gap-1">
-            {TOOLS.map((t) => (
+          <ul className="grid gap-1">
+            {tools.map((t) => (
               <li key={t.id}>
                 <Link
                   href={t.path}
@@ -94,22 +91,50 @@ function ToolsMenu({ pathname }: { pathname: string }) {
               </li>
             ))}
           </ul>
+          <Link
+            href={group.path}
+            className="mt-1 block rounded-xl px-3 py-2 text-xs font-semibold text-muted hover:bg-raised hover:text-neon-cyan"
+          >
+            All {group.name.toLowerCase()} →
+          </Link>
         </div>
       )}
-    </div>
+    </li>
   );
 }
 
 function Header() {
   const { pathname, events } = useRouter();
   const [open, setOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<GroupId | null>(null);
+  const navRef = useRef<HTMLUListElement>(null);
 
-  // Close the mobile menu after navigating.
+  // Close menus after navigating.
   useEffect(() => {
-    const close = () => setOpen(false);
+    const close = () => {
+      setOpen(false);
+      setOpenGroup(null);
+    };
     events?.on('routeChangeStart', close);
     return () => events?.off('routeChangeStart', close);
   }, [events]);
+  useEffect(() => setOpenGroup(null), [pathname]);
+
+  // Close the group dropdown on outside click or Escape.
+  useEffect(() => {
+    if (!openGroup) return undefined;
+    const onDown = (e: MouseEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setOpenGroup(null);
+    };
+    const onKey = (e: KeyboardEvent) =>
+      e.key === 'Escape' && setOpenGroup(null);
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [openGroup]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/75 backdrop-blur-xl">
@@ -123,42 +148,34 @@ function Header() {
         aria-label="Main navigation"
         className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6"
       >
-        <Link href="/" className="flex items-center gap-2.5 font-bold">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5 font-bold">
           <Logo className="size-8" />
           <span className="text-lg tracking-tight">
             Decode<span className="neon-text">Tools</span>
           </span>
         </Link>
 
-        <ul className="ml-6 hidden items-center gap-1 xl:flex">
-          {TOOLS.map((t) => {
-            const active = isActive(pathname, t.path);
-            return (
-              <li key={t.id}>
-                <Link
-                  href={t.path}
-                  aria-current={active ? 'page' : undefined}
-                  className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
-                    active
-                      ? 'bg-raised text-neon-cyan'
-                      : 'text-muted hover:bg-raised hover:text-fg'
-                  }`}
-                >
-                  {t.short}
-                </Link>
-              </li>
-            );
-          })}
+        <ul
+          ref={navRef}
+          className="ml-4 hidden items-center gap-0.5 lg:flex xl:ml-6"
+        >
+          {GROUPS.map((g) => (
+            <GroupMenu
+              key={g.id}
+              group={g}
+              pathname={pathname}
+              open={openGroup === g.id}
+              onToggle={setOpenGroup}
+            />
+          ))}
         </ul>
-
-        <ToolsMenu pathname={pathname} />
 
         <div className="ml-auto flex items-center gap-2">
           <a
             href={AppConfig.supportUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-muted transition hover:text-neon-pink sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-muted transition hover:text-neon-pink xl:inline-flex"
           >
             <HeartIcon className="size-4" aria-hidden="true" />
             Support
@@ -184,22 +201,36 @@ function Header() {
       {open && (
         <div
           id="mobile-menu"
-          className="animate-fade-up border-t border-line bg-bg/95 px-4 pb-4 pt-2 lg:hidden"
+          className="max-h-[calc(100vh-4rem)] animate-fade-up overflow-y-auto border-t border-line bg-bg/95 px-4 pb-6 pt-2 lg:hidden"
         >
-          <ul className="grid gap-1">
-            {TOOLS.map((t) => (
-              <li key={t.id}>
-                <Link
-                  href={t.path}
-                  className="flex items-center justify-between rounded-lg px-3 py-2.5 text-fg hover:bg-raised"
-                  aria-current={isActive(pathname, t.path) ? 'page' : undefined}
-                >
-                  <span>{t.name}</span>
-                  <span className="font-mono text-xs text-muted">{t.path}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {GROUPS.map((g) => (
+            <div key={g.id} className="mt-3">
+              <Link
+                href={g.path}
+                className="label block px-3 py-1 hover:text-neon-cyan"
+              >
+                {g.name}
+              </Link>
+              <ul className="grid gap-0.5">
+                {toolsInGroup(g.id).map((t) => (
+                  <li key={t.id}>
+                    <Link
+                      href={t.path}
+                      className="flex items-center justify-between rounded-lg px-3 py-2 text-fg hover:bg-raised"
+                      aria-current={
+                        isActive(pathname, t.path) ? 'page' : undefined
+                      }
+                    >
+                      <span>{t.name}</span>
+                      <span className="font-mono text-xs text-muted">
+                        {t.path}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       )}
     </header>
@@ -210,7 +241,7 @@ function Footer() {
   return (
     <footer className="mt-24 border-t border-line/70 bg-surface/40">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-4">
-        <div className="md:col-span-2">
+        <div className="md:col-span-3">
           <Link href="/" className="flex items-center gap-2.5 font-bold">
             <Logo className="size-7" />
             <span>
@@ -237,18 +268,6 @@ function Footer() {
                 >
                   {label}
                 </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="label">Tools</h2>
-          <ul className="mt-3 space-y-2 text-sm">
-            {TOOLS.map((t) => (
-              <li key={t.id}>
-                <Link href={t.path} className="text-muted hover:text-neon-cyan">
-                  {t.name}
-                </Link>
               </li>
             ))}
           </ul>
@@ -298,6 +317,32 @@ function Footer() {
           </ul>
         </div>
       </div>
+      <nav
+        aria-label="All tools"
+        className="mx-auto grid max-w-7xl gap-8 border-t border-line/70 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-6"
+      >
+        {GROUPS.map((g) => (
+          <div key={g.id}>
+            <h2>
+              <Link href={g.path} className="label hover:text-neon-cyan">
+                {g.name}
+              </Link>
+            </h2>
+            <ul className="mt-3 space-y-2 text-sm">
+              {toolsInGroup(g.id).map((t) => (
+                <li key={t.id}>
+                  <Link
+                    href={t.path}
+                    className="text-muted hover:text-neon-cyan"
+                  >
+                    {t.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
       <div className="border-t border-line/70 py-5 text-center text-xs text-muted">
         © {new Date().getFullYear()} {AppConfig.author} · MIT licensed
       </div>

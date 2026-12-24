@@ -19,6 +19,33 @@ export function detectTools(raw: string): ToolId[] {
     add('uuid');
   if (/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(text)) add('color');
   if (/^(rgb|hsl)a?\(/i.test(text)) add('color');
+  if (/^\/.+\/[dgimsuvy]*$/s.test(text)) add('regex');
+  // Cron: the minute field is always numeric or * (never a word).
+  if (
+    /^@(yearly|annually|monthly|weekly|daily|midnight|hourly)$/i.test(text) ||
+    /^[\d*/,-]+( [\w*/,-]+){4}$/.test(text)
+  ) {
+    add('cron');
+  }
+  if (/^(0x[0-9a-f_]+|0b[01_]+|0o[0-7_]+)$/i.test(text)) add('base');
+  if (/^[MDCLXVI]+$/.test(text) && text.length <= 15) add('roman');
+  // TOML: "[section]" lines with "key = value" pairs (may start with "[").
+  const tomlTable =
+    /^\s*\[[\w.\-" ]+\]\s*$/m.test(text) && /^\s*[\w.-]+\s*=\s*\S/m.test(text);
+  if (
+    tomlTable ||
+    (!/^[[{]/.test(text) &&
+      (text.match(/^\s*[\w.-]+\s*=\s*\S/gm) ?? []).length >= 2)
+  ) {
+    add('toml');
+  } else if (
+    !/^[[{]/.test(text) &&
+    text.includes('\n') &&
+    (text.match(/^\s*(- |[\w.\-"']+:(\s|$))/gm) ?? []).length >= 2
+  ) {
+    add('yaml');
+  }
+  if (/\\[nrt"'\\u]/.test(text)) add('escape');
   // Several image links → bulk image downloader
   if (
     (

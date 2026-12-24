@@ -1,5 +1,5 @@
 import SEO from '@/data/seo.json';
-import type { ToolId } from '@/lib/tools';
+import type { GroupId, ToolId } from '@/lib/tools';
 import { getTool, TOOLS } from '@/lib/tools';
 import { AppConfig, SITE_URL } from '@/utils/AppConfig';
 
@@ -17,9 +17,11 @@ export type PageSeo = {
   features?: string[];
   howTo?: string[];
   faqs?: Faq[];
+  /** Group hubs: ids of their tools (kept in sync with tools.ts by a test). */
+  toolKeys?: string[];
 };
 
-export type PageKey = ToolId | 'home' | 'privacy' | 'terms';
+export type PageKey = ToolId | GroupId | 'home' | 'privacy' | 'terms';
 
 const DATA = SEO as Record<PageKey, PageSeo>;
 

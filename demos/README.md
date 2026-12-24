@@ -20,6 +20,17 @@ only place to update them.
 | Color picker & palettes | `/color` | ![Color picker](12-color.gif) |
 | UUID / GUID generator | `/uuid` | ![UUID generator](13-uuid.gif) |
 | Bulk image downloader | `/images` | ![Bulk image downloader](14-images.gif) |
+| YAML validator & converter | `/yaml` | ![YAML](15-yaml.gif) |
+| TOML validator & converter | `/toml` | ![TOML](16-toml.gif) |
+| Regex generator & tester | `/regex` | ![Regex](17-regex.gif) |
+| Escape / unescape | `/escape` | ![Escape](18-escape.gif) |
+| Cron expression generator | `/cron` | ![Cron](19-cron.gif) |
+| QR code generator | `/qr` | ![QR code](20-qr.gif) |
+| Number base converter | `/base` | ![Number base](21-base.gif) |
+| Roman numeral converter | `/roman` | ![Roman numerals](22-roman.gif) |
+| Case converter | `/case` | ![Case converter](23-case.gif) |
+| Text to HTML converter | `/html` | ![Text to HTML](24-html.gif) |
+| Device & browser info | `/device` | ![Device info](25-device.gif) |
 | Cookie consent, dark/light theme, Privacy & Terms | `/privacy`, `/terms` | ![Theme and cookies](08-theme-and-cookies.gif) |
 | Mobile layout and menu | — | ![Mobile](09-mobile.gif) |
 | Old long URLs redirect to short paths, 404 page | `/urldecode` → `/url` … | ![Short paths](10-short-paths.gif) |
